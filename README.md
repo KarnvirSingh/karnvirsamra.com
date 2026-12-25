@@ -123,3 +123,5 @@ Netlify, Cloudflare Pages and Vercel also work: drag this folder into their dash
 ## Preview while you edit
 
 Double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000. The photo and résumé links stay broken until those files exist.
+
+
