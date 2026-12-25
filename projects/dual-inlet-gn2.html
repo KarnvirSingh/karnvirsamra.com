@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-inlet GN2 pressurization | Karnvir Samra</title>
+<meta name="description" content="How Karnvir Samra reworked the Riptide lander's GN2 pressurization from one inlet to two bottles on separate lines.">
+<link rel="canonical" href="https://karnvirsamra.com/projects/dual-inlet-gn2.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://karnvirsamra.com/projects/dual-inlet-gn2.html">
+<meta property="og:title" content="Dual-inlet GN2 pressurization">
+<meta property="og:description" content="Reworking the Riptide lander's pressurant supply from one GN2 inlet to two.">
+<meta property="og:image" content="https://karnvirsamra.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a5fd6'/%3E%3Cpath d='M7 9v14l9-7zM25 9v14l-9-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/saira@5.3.1/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612@5.3.1/latin-700.css">
+<style>
+/* Same colours as index.html: keep the two in sync */
+:root{
+  --paper:#fff;--ink:#000;--muted:#565d64;--rule:rgba(0,0,0,.14);--grid:rgba(26,95,214,.08);
+  --lox:#1a5fd6;--lox-tint:#d8e6fb;--fuel:#ee5420;--fuel-tint:#fde2d6;--band:#1a5fd6;
+  --display:"Saira Variable","Saira","Arial Narrow",system-ui,sans-serif;
+  --text:"B612",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#212830;--ink:#eef2f6;--muted:#a9b3bd;--rule:rgba(238,242,246,.16);--grid:rgba(127,180,255,.075);
+  --lox:#7fb4ff;--lox-tint:rgba(127,180,255,.22);--fuel:#ff7a45;--fuel-tint:rgba(255,122,69,.2);--band:#1a4fb8;color-scheme:dark;
+}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--lox);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;line-height:1.04;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.slot{background:var(--fuel-tint);box-shadow:inset 0 -2px 0 var(--fuel);padding:0 .2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);font:700 15px/1 var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--band);border-color:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;padding:12px 16px;background:var(--ink);color:var(--paper)}
+.skip:focus{left:8px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:72px;padding-inline:max(5vw,16px);background:var(--paper);box-shadow:0 1px 0 var(--rule)}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 18px/1 var(--display);font-stretch:125%;text-decoration:none}
+.logo svg{width:24px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.top nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top nav a:not(.btn){padding:12px;font-size:15px;text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--lox)}
+.top nav .btn{margin-left:10px}
+.back{display:none!important;margin-left:auto}
+@media (max-width:760px){.top nav{display:none}.back{display:inline-flex!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Karnvir Samra, home"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2v16l10-8zM22 2v16l-10-8z"/></svg>K.SAMRA</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">projects</a>
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#experience">experience</a>
+    <a href="../index.html#contact">say hi</a>
+    <a class="btn ghost sm" href="../resume.pdf">Résumé</a>
+  </nav>
+  <a class="btn ghost sm back" href="../index.html#projects">All projects</a>
+</header>
+
+<main id="main">
+<style>
+.intro{padding:18px}
+.sheet{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(24px,3vw,36px);border:1.5px solid var(--ink)}
+.crumb a{color:var(--lox);text-underline-offset:3px}
+.intro h1{max-width:16ch;margin-top:14px;font-size:clamp(40px,6.4vw,96px);line-height:.95}
+.sub{margin-top:16px;color:var(--muted);font-size:17px}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin:clamp(28px,4vw,48px) 0 0;border:1.5px solid var(--ink);background:var(--paper);font-size:15px;line-height:1.35}
+.tb div{padding:9px 12px;border-left:1.5px solid var(--ink)}
+.tb div:first-child{border-left:0}
+.tb dt{font-size:12px;color:var(--muted)}
+.tb dd{margin:2px 0 0}
+@media (max-width:760px){.intro{padding:8px}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(3){border-left:0}.tb div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}}
+</style>
+<section class="intro" aria-label="Project summary">
+  <div class="sheet grid-bg">
+    <p class="crumb"><a href="../index.html#projects">Projects</a></p>
+    <h1>Dual-inlet GN2 pressurization</h1>
+    <p class="sub">Riptide lander testbed, SEDS UCSD</p>
+    <dl class="tb">
+      <div><dt>Role</dt><dd>Propellant feed systems engineer</dd></div>
+      <div><dt>Team</dt><dd>SEDS UCSD lander</dd></div>
+      <div><dt>Timeline</dt><dd><span class="slot">Add dates</span></dd></div>
+      <div><dt>Status</dt><dd><span class="slot">Add status</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0}
+.pane{border:1.5px solid var(--ink);background-color:var(--paper)}
+.pane svg{width:100%;height:auto}
+.pane p{min-height:52px;padding:14px 12px;border-top:1.5px solid var(--ink);font-size:15px}
+.pane p b{font-family:var(--display);font-stretch:125%}
+.compare figcaption{grid-column:1/-1;color:var(--muted);font-size:14px}
+@media (max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}}
+.dwg text{font:700 13px var(--text);fill:var(--ink)}
+.dwg .sm{font-weight:400;font-size:12px}
+.dwg .big{font:800 15px var(--display);font-stretch:125%}
+.dwg .note{font-weight:400;font-size:12px;fill:var(--muted)}
+.dwg .shell,.dwg .box{fill:var(--paper)}
+.dwg .box{stroke:var(--ink);stroke-width:2.5}
+.dwg .ol{fill:none;stroke:var(--ink);stroke-width:2.5}
+.dwg .neck{fill:var(--ink)}
+.dwg .v{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.dwg .ln{fill:none;stroke-width:4;stroke-linejoin:round;stroke:var(--ink)}
+.dwg .lq.lox{fill:var(--lox-tint)}
+.dwg .lq.lng{fill:var(--fuel-tint)}
+@media (max-width:600px){.dwg text{font-size:16px}.dwg .sm,.dwg .note{font-size:15px}.dwg .big{font-size:18px}}
+
+.prose{max-width:68ch;margin-top:clamp(40px,6vw,72px)}
+.prose h2{margin-top:clamp(40px,5vw,56px);font-size:clamp(26px,3vw,36px)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose ul{margin-top:14px;font-size:17px}
+.prose p.slot,.prose p .slot{display:inline;font-size:16px}
+.prose .slot-p{margin-top:14px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif}
+math[display=block]{margin:26px 0;padding:8px 0;font-size:1.5em;overflow-x:auto;overflow-y:hidden}
+.vars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:16px}
+.vars dt{font-size:1.15em}
+.vars dd{margin:0}
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1.5px solid var(--rule)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <figure class="compare">
+      <div class="pane grid-bg">
+        <svg class="dwg" viewBox="0 0 480 300" role="img" aria-label="Rev A: one GN2 bottle feeding one manifold inlet, which pressurizes the LOX and LNG tanks">
+          <defs>
+            <g id="vv"><path d="M-7 -8H7L0 0ZM-7 8H7L0 0Z"/></g>
+            <g id="vh"><path d="M-8 -7V7L0 0ZM8 -7V7L0 0Z"/></g>
+            <clipPath id="a-lox"><rect x="236" y="120" width="56" height="110" rx="28"/></clipPath>
+            <clipPath id="a-lng"><rect x="316" y="120" width="56" height="110" rx="28"/></clipPath>
+          </defs>
+          <g transform="translate(40 25)">
+            <path class="ln" d="M300 80V100M264 120V100H344V120"/>
+            <path class="ln" d="M66 96V60H280"/>
+            <rect class="shell" x="236" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lox" x="236" y="150" width="56" height="80" clip-path="url(#a-lox)"/>
+            <rect class="ol" x="236" y="120" width="56" height="110" rx="28"/>
+            <text class="big" x="264" y="188" text-anchor="middle">LOX</text>
+            <rect class="shell" x="316" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lng" x="316" y="156" width="56" height="74" clip-path="url(#a-lng)"/>
+            <rect class="ol" x="316" y="120" width="56" height="110" rx="28"/>
+            <text class="big" x="344" y="188" text-anchor="middle">LNG</text>
+            <rect class="box" x="280" y="40" width="40" height="40" rx="3"/>
+            <text class="note" x="300" y="30" text-anchor="middle">manifold</text>
+            <rect class="neck" x="60" y="96" width="12" height="8"/>
+            <rect class="shell" x="46" y="104" width="40" height="120" rx="20"/>
+            <rect class="ol" x="46" y="104" width="40" height="120" rx="20"/>
+            <text x="66" y="168" text-anchor="middle">GN2</text>
+            <use class="v" href="#vv" x="66" y="82"/>
+            <use class="v" href="#vh" x="180" y="60"/>
+          </g>
+        </svg>
+        <p><b>Rev A</b> One GN2 bottle on one line into one manifold inlet.</p>
+      </div>
+      <div class="pane grid-bg">
+        <svg class="dwg" viewBox="0 0 480 300" role="img" aria-label="Rev B: two GN2 bottles on separate lines feeding two manifold inlets, which pressurize the LOX and LNG tanks">
+          <defs>
+            <clipPath id="b-lox"><rect x="236" y="120" width="56" height="110" rx="28"/></clipPath>
+            <clipPath id="b-lng"><rect x="316" y="120" width="56" height="110" rx="28"/></clipPath>
+          </defs>
+          <g transform="translate(40 25)">
+            <path class="ln" d="M300 80V100M264 120V100H344V120"/>
+            <path class="ln" d="M50 96V50H280"/>
+            <path class="ln" d="M116 96V70H280"/>
+            <rect class="shell" x="236" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lox" x="236" y="150" width="56" height="80" clip-path="url(#b-lox)"/>
+            <rect class="ol" x="236" y="120" width="56" height="110" rx="28"/>
+            <text class="big" x="264" y="188" text-anchor="middle">LOX</text>
+            <rect class="shell" x="316" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lng" x="316" y="156" width="56" height="74" clip-path="url(#b-lng)"/>
+            <rect class="ol" x="316" y="120" width="56" height="110" rx="28"/>
+            <text class="big" x="344" y="188" text-anchor="middle">LNG</text>
+            <rect class="box" x="280" y="40" width="40" height="40" rx="3"/>
+            <text class="note" x="300" y="30" text-anchor="middle">manifold</text>
+            <rect class="neck" x="44" y="96" width="12" height="8"/>
+            <rect class="shell" x="30" y="104" width="40" height="120" rx="20"/>
+            <rect class="ol" x="30" y="104" width="40" height="120" rx="20"/>
+            <text x="50" y="160" text-anchor="middle">GN2</text><text class="sm" x="50" y="176" text-anchor="middle">1</text>
+            <rect class="neck" x="110" y="96" width="12" height="8"/>
+            <rect class="shell" x="96" y="104" width="40" height="120" rx="20"/>
+            <rect class="ol" x="96" y="104" width="40" height="120" rx="20"/>
+            <text x="116" y="160" text-anchor="middle">GN2</text><text class="sm" x="116" y="176" text-anchor="middle">2</text>
+            <use class="v" href="#vv" x="50" y="82"/>
+            <use class="v" href="#vv" x="116" y="84"/>
+            <use class="v" href="#vh" x="196" y="50"/>
+            <use class="v" href="#vh" x="166" y="70"/>
+          </g>
+        </svg>
+        <p><b>Rev B</b> Two GN2 bottles on separate lines into two manifold inlets.</p>
+      </div>
+      <figcaption>Simplified diagrams. <span class="slot">Swap in your real P&amp;ID if the team is happy to share it.</span></figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>Why it changed</h2>
+      <p>The engine's feed system needed more pressurant flow than the original single-inlet GN2 layout could supply.</p>
+      <p><span class="slot">Add the numbers: the GN2 flow the system needed, and what one inlet could deliver.</span></p>
+
+      <h2>What I changed</h2>
+      <p>I split the supply across two GN2 bottles, each on its own line into its own manifold inlet, so the pressurization system can meet the higher flow requirement.</p>
+      <p><span class="slot">Add the parts you chose, such as valves, regulators and line sizes, and why.</span></p>
+
+      <h2>Sizing</h2>
+      <p>A first estimate of pressurant demand is the gas needed to fill the volume that draining propellant leaves behind, at tank pressure:</p>
+      <math display="block">
+        <mrow>
+          <msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>GN2</mtext></msub>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><msub><mi>P</mi><mtext>tank</mtext></msub><mo>&#x2062;</mo><msub><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mtext>prop</mtext></msub></mrow>
+            <mrow><msub><mi>R</mi><msub><mtext>N</mtext><mn>2</mn></msub></msub><mo>&#x2062;</mo><msub><mi>T</mi><mtext>ullage</mtext></msub></mrow>
+          </mfrac>
+        </mrow>
+      </math>
+      <dl class="vars">
+        <dt><math><msub><mi>P</mi><mtext>tank</mtext></msub></math></dt><dd>tank pressure</dd>
+        <dt><math><msub><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mtext>prop</mtext></msub></math></dt><dd>volume flow of propellant leaving the tank</dd>
+        <dt><math><msub><mi>R</mi><msub><mtext>N</mtext><mn>2</mn></msub></msub></math></dt><dd>gas constant of nitrogen, about 296.8 J/(kg·K)</dd>
+        <dt><math><msub><mi>T</mi><mtext>ullage</mtext></msub></math></dt><dd>temperature of the gas above the propellant</dd>
+      </dl>
+      <p>Cryogenic tanks need margin on top of this, because the GN2 cools against the cold propellant and more gas is needed to hold pressure.</p>
+      <p><span class="slot">Replace this with your own analysis, numbers and plots.</span></p>
+
+      <h2>Results</h2>
+      <p><span class="slot">Add test data: flow, pressure drop at full throttle, and how well tank pressure held.</span></p>
+
+      <h2>What I learned</h2>
+      <p><span class="slot">Two or three sentences in your own words.</span></p>
+    </article>
+
+    <nav class="next" aria-label="More">
+      <a class="btn" href="../index.html#projects">All projects</a>
+      <a class="btn ghost" href="../index.html#contact">Say hi</a>
+    </nav>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--band);color:#fff;padding-block:28px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.foot a{text-underline-offset:3px}
+.foot :focus-visible{outline-color:#fff}
+</style>
+<footer class="foot band">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Karnvir Samra</span>
+    <a href="../index.html">karnvirsamra.com</a>
+  </div>
+</footer>
+<script>
+{for(const e of document.querySelectorAll('[data-year]'))e.textContent=new Date().getFullYear()}
+</script>
+</body>
+</html>

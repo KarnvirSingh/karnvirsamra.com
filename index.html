@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnvir Samra</title>
+<meta name="description" content="Karnvir Samra, aerospace engineering student at UC San Diego, building the propellant feed system for SEDS UCSD's Riptide lander.">
+<link rel="canonical" href="https://karnvirsamra.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karnvirsamra.com/">
+<meta property="og:title" content="Karnvir Samra">
+<meta property="og:description" content="Propulsion, fluid systems and aerospace. Propellant feed systems engineer for SEDS UCSD's Riptide lander.">
+<meta property="og:image" content="https://karnvirsamra.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#212830" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a5fd6'/%3E%3Cpath d='M7 9v14l9-7zM25 9v14l-9-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/saira@5.3.1/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612@5.3.1/latin-700.css">
+<style>
+/* Colours. Fluid coding: GN2 = ink, LOX = blue, LNG = orange. Keep in sync with projects/*.html */
+:root{
+  --paper:#fff;--ink:#000;--muted:#565d64;--aff:#454c53;--rule:rgba(0,0,0,.14);--grid:rgba(26,95,214,.08);
+  --lox:#1a5fd6;--lox-tint:#d8e6fb;--fuel:#ee5420;--fuel-tint:#fde2d6;--band:#1a5fd6;
+  --metal-a:#f3f5f7;--metal-b:#929ca6;--core:#3d7fe6;--dia:#fff;
+  --display:"Saira Variable","Saira","Arial Narrow",system-ui,sans-serif;
+  --text:"B612",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#212830;--ink:#eef2f6;--muted:#a9b3bd;--aff:#bcc5ce;--rule:rgba(238,242,246,.16);--grid:rgba(127,180,255,.075);
+  --lox:#7fb4ff;--lox-tint:rgba(127,180,255,.22);--fuel:#ff7a45;--fuel-tint:rgba(255,122,69,.2);--band:#1a4fb8;
+  --metal-a:#d3dae1;--metal-b:#5c6772;--core:#fff;--dia:#ffd2bd;color-scheme:dark;
+}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--lox);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.band+.band{border-top:1.5px solid var(--rule)}
+.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.slot{background:var(--fuel-tint);box-shadow:inset 0 -2px 0 var(--fuel);padding:0 .2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);font:700 15px/1 var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--band);border-color:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;padding:12px 16px;background:var(--ink);color:var(--paper)}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="vv"><path d="M-7 -8H7L0 0ZM-7 8H7L0 0Z"/></g>
+    <g id="vh"><path d="M-8 -7V7L0 0ZM8 -7V7L0 0Z"/></g>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" class="m-a"/><stop offset="1" class="m-b"/></linearGradient>
+  </defs>
+</svg>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:16px;height:72px;padding-inline:calc(18px + max(5vw,16px));transition:background-color .2s,box-shadow .2s,height .2s,padding-top .2s}
+.top:not(.solid){height:90px;padding-top:18px}   /* at the very top the row sits inside the sheet, below its border and the 1 to 6 ruler */
+.top.solid{background:var(--paper);box-shadow:0 1px 0 var(--rule)}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 18px/1 var(--display);font-stretch:125%;text-decoration:none}
+.logo svg{width:24px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.top nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top nav a:not(.btn){padding:12px;font-size:15px;text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--lox)}
+.top nav .btn{margin-left:10px}
+.menu-btn{display:none!important;margin-left:auto}
+.menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;padding:14px 24px 32px;background:var(--paper)}
+.menu[hidden]{display:none}
+.menu-top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.menu nav{display:flex;flex-direction:column;margin-top:auto}
+.menu nav a{padding:4px 0;font:800 clamp(40px,12vw,72px)/1.1 var(--display);font-stretch:125%;text-decoration:none}
+@media (max-width:760px){.top{padding-inline:24px}.top nav{display:none}.menu-btn{display:inline-flex!important}}
+</style>
+<header class="top" id="hdr">
+  <a class="logo" href="#top" aria-label="Karnvir Samra, back to top"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2v16l10-8zM22 2v16l-10-8z"/></svg>K.SAMRA</a>
+  <nav aria-label="Main">
+    <a href="#projects">projects</a>
+    <a href="#about">about</a>
+    <a href="#experience">experience</a>
+    <a href="#contact">say hi</a>
+    <a class="btn ghost sm" href="resume.pdf">Résumé</a>
+  </nav>
+  <button class="btn ghost sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" hidden>
+  <div class="menu-top">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2v16l10-8zM22 2v16l-10-8z"/></svg>K.SAMRA</a>
+    <button class="btn ghost sm" type="button" data-close>Close</button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#projects">projects</a>
+    <a href="#about">about</a>
+    <a href="#experience">experience</a>
+    <a href="#contact">say hi</a>
+    <a href="resume.pdf">résumé</a>
+  </nav>
+</div>
+
+<!-- ============ HERO: drawing sheet with the lander render ============ -->
+<style>
+.hero{padding:18px}
+.sheet{position:relative;min-height:calc(100svh - 36px);padding:96px max(5vw,16px) clamp(20px,3vw,36px);border:1.5px solid var(--ink)}
+.zone{position:absolute;display:flex;justify-content:space-around;align-items:center;font-size:12px;line-height:1;color:var(--muted);background-repeat:no-repeat;pointer-events:none}
+.zone.t,.zone.b{left:0;right:0;height:17px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px calc(100%/6));background-size:100% 6px}
+.zone.t{top:-18px;background-position:0 100%}
+.zone.b{bottom:-18px;background-position:0 0}
+.zone.l,.zone.r{top:0;bottom:0;width:17px;flex-direction:column;background-image:repeating-linear-gradient(180deg,var(--ink) 0 1.5px,transparent 1.5px 25%);background-size:6px 100%}
+.zone.l{left:-18px;background-position:100% 0}
+.zone.r{right:-18px;background-position:0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"intro rig" "notes rig";gap:clamp(24px,3.5vw,56px);max-width:1240px;min-height:calc(100svh - 168px);margin-inline:auto}
+.intro{grid-area:intro}
+@media (min-width:861px){.intro,.notes{margin-left:calc(-1*clamp(0px,(100vw - 1300px)*.25,110px))}}   /* wide screens: keep the big name clear of the zone rail */
+.name{font-size:clamp(48px,8vw,140px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
+.name span{display:block}
+.tags{margin-top:24px;font:600 clamp(18px,1.9vw,24px)/1.25 var(--display)}
+.lede{max-width:42ch;margin-top:14px;font-size:17px}
+.lede>span{display:block}
+.aff{color:var(--aff);white-space:nowrap}   /* on a narrow screen the whole affiliation drops to the next line */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.notes{grid-area:notes;align-self:end;max-width:50ch}
+.notes h2{padding-bottom:10px;border-bottom:1.5px solid var(--ink);font:700 15px/1 var(--text);letter-spacing:0}
+.notes ol{margin:10px 0 0;padding-left:1.5em;font-size:15px;line-height:1.55}
+.notes li::marker{font-weight:700}
+.rig{grid-area:rig;display:flex;flex-direction:column;min-height:0;margin:0}
+.run{display:flex;flex:1;min-height:0}
+.vp{position:relative;flex:1;min-height:440px;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  --ph:#ff8470;--pc:#ff6c9c;--pv:#b77cff;--pk:#ff4f93;--pkw:#ffd6e6;--pg:#ffab85;--pg-o:.09;--pg-o2:.03;--pu-o:.16;--dust:#a8957c;--vap:#b4bfcd;--shade:#101828}
+@media (prefers-color-scheme:dark){.vp{--ph:#ff7a5c;--pc:#ff8cc4;--pv:#c9a0ff;--pk:#ff8fcc;--pkw:#fff0f7;--pg:#ffc2a0;--pg-o:.42;--pg-o2:.13;--pu-o:.42;--dust:#c7b59c;--vap:#fff;--shade:#000}}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene text{font:700 20px var(--text);fill:var(--ink)}
+.scene text.sub{font-weight:400;font-size:17px;fill:var(--muted)}
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+.vp.live .gl{opacity:1}
+#poster{transition:opacity .5s}
+.vp.live #poster{opacity:0}
+.vp.live{cursor:grab;touch-action:pan-y}
+.vp.live.drag{cursor:grabbing}
+.vp:not(.live) #hint .sub{visibility:hidden}
+.vp:focus-visible{outline:2px solid var(--lox);outline-offset:-2px}
+.tb{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr));margin-top:14px;border:1.5px solid var(--ink);background:var(--paper);font-size:14px;line-height:1.3}
+.tb div{padding:7px 10px;border-left:1.5px solid var(--ink)}
+.tb div:first-child{border-left:0}
+.tb span{display:block;font-size:12px;color:var(--muted)}
+/* desktop: the whole sheet stays put while the hot-fire plays */
+@media (min-width:861px) and (min-height:620px){
+  .hero{height:calc(100svh + 150vh)}
+  .sheet{position:sticky;top:18px;height:calc(100svh - 36px);min-height:0}
+  .hero-grid{height:100%;min-height:0}
+}
+/* phones and short windows: only the render sticks */
+@media (max-width:860px),(max-height:619px){
+  .run{display:block;flex:none;height:calc(100svh - 100px + 110svh)}
+  .vp{position:sticky;top:84px;height:calc(100svh - 100px);min-height:380px}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "rig" "notes";min-height:0}
+  .name{font-size:clamp(44px,16.8vw,124px)}
+}
+@media (max-width:760px){.hero{padding:8px}.sheet{min-height:0;padding:88px 16px 20px}.zone{display:none}}
+@media (max-width:600px){
+  .tb{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tb div:first-child{grid-column:1/-1;border-bottom:1.5px solid var(--ink)}
+  .tb div:nth-child(2){border-left:0}
+}
+
+/* zone rail */
+.rail{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.rail li{position:absolute;left:0;width:var(--rw,132px);transform:translateY(-50%)}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-height:36px;padding:0;border:0;background:none;color:var(--muted);font:400 13px/1.15 var(--text);text-align:right;cursor:pointer;pointer-events:auto}
+.rail b{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;background:var(--paper);font:700 11px/1 var(--text)}
+.rail .on button,.rail button:hover,.rail button:focus-visible{color:var(--ink)}
+.rail .on b{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.rail .on button::after{content:"";position:absolute;left:calc(100% + 6px);top:50%;width:var(--reach,40px);border-top:1px solid var(--ink)}
+.rail button:focus-visible{outline:2px solid var(--lox);outline-offset:2px}
+.rail.tight span{display:none}
+
+/* P&ID lens */
+.lens{--ld:200px;z-index:3;position:absolute;left:0;top:0;width:var(--ld);height:var(--ld);margin:calc(var(--ld)/-2) 0 0 calc(var(--ld)/-2);overflow:hidden;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink),0 10px 28px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s}
+.lens.on{opacity:1}
+.lens .paper{position:absolute;inset:0;background-image:linear-gradient(rgba(26,95,214,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(26,95,214,.1) 1px,transparent 1px);background-size:14px 14px}
+.lens img{position:absolute;left:0;top:0;max-width:none}
+.lens-tag{z-index:4;position:absolute;left:0;top:0;width:max-content;max-width:min(330px,calc(100% - 16px));margin:0;padding:5px 9px;background:var(--ink);color:var(--paper);font:700 13px/1.25 var(--text);opacity:0;pointer-events:none;transition:opacity .18s}
+.lens-tag.on{opacity:1}
+@media (max-width:600px){.lens{--ld:168px}}
+/* the open zone's hardware, marked on the model */
+#parts{pointer-events:none}
+#parts .pc{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+#parts .lead{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+#parts .pf{fill:currentColor;fill-opacity:.09;stroke:currentColor;stroke-opacity:.3;stroke-width:1;vector-effect:non-scaling-stroke}
+#parts .back{opacity:.5}
+#parts .pc.back{stroke-dasharray:4 3}
+#parts .pf.back{fill-opacity:0;stroke-opacity:0}
+#parts>*{animation:pin .2s ease-out}
+@keyframes pin{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#parts>*{animation:none}}
+
+/* telemetry, set like a drawing table */
+.hud{z-index:2;position:absolute;top:0;right:0;width:172px;margin:0;border:1.5px solid var(--ink);background:var(--paper);font-size:13px;line-height:1.2}
+.hud .t{padding:8px 10px 2px;font:700 21px/1 var(--text);font-variant-numeric:tabular-nums}
+.hud .ph{display:flex;align-items:center;gap:7px;padding:0 10px 8px;font-weight:700}
+.hud .ph::before{content:"";width:9px;height:9px;background:var(--muted)}
+.hud.live .ph::before{background:var(--fuel)}
+.hud dl{margin:0}
+.hud dl div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1.5px solid var(--ink)}
+.hud dt{color:var(--muted)}
+.hud dd{margin:0;white-space:nowrap;font:700 15px/1.1 var(--text);font-variant-numeric:tabular-nums}
+.hud small{font-size:12px;font-weight:400;color:var(--muted)}
+.hud .sim{padding:6px 10px;border-top:1.5px solid var(--ink);color:var(--muted);font-size:12px}
+@media (max-width:600px){.hud{width:104px}.hud .t{font-size:16px}.hud dl div{flex-direction:column;align-items:flex-start;gap:1px;padding:5px 8px}.hud .ph,.hud .t,.hud .sim{padding-inline:8px}.hud dd{font-size:14px}}
+.puff{transform-box:fill-box;transform-origin:center;opacity:0;animation:puff 5.4s linear infinite}
+.puff:nth-child(2){animation-delay:-1.8s}
+.puff:nth-child(3){animation-delay:-3.6s}
+@keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}15%{opacity:.75}100%{transform:translate(22px,-70px) scale(1.8);opacity:0}}
+.cl{transform-box:fill-box;transform-origin:center;animation:billow 3.2s ease-out infinite}
+.cl.r{animation-name:billowR}
+.cl:nth-child(3n+2){animation-delay:-1.05s}
+.cl:nth-child(3n){animation-delay:-2.1s}
+@keyframes billow{0%{transform:translateX(0) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateX(-34px) scale(1.5);opacity:0}}
+@keyframes billowR{0%{transform:translateX(0) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateX(34px) scale(1.5);opacity:0}}
+.sink{transform-box:fill-box;transform-origin:center;opacity:0;animation:sink 4.6s ease-in infinite}
+.sink:nth-child(2){animation-delay:-1.5s}
+.sink:nth-child(3){animation-delay:-3s}
+@keyframes sink{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translate(-5px,44px) scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.puff{opacity:.22}.cl{opacity:.6}.sink{opacity:.3}}
+</style>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="sheet grid-bg">
+    <div class="zone t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    <div class="zone b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    <div class="zone l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="zone r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+    <div class="hero-grid">
+      <div class="intro">
+        <h1 class="name"><span>Karnvir</span> <span>Samra</span></h1>
+        <p class="tags">propulsion // fluid systems // aerospace</p>
+        <p class="lede"><span>Aerospace engineering student <span class="aff">at UC San Diego</span></span><span>Propellant feed systems engineer <span class="aff">for SEDS UCSD</span></span></p>
+        <div class="ctas">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn ghost" href="#contact">Say hi</a>
+        </div>
+      </div>
+
+      <figure class="rig">
+        <div class="run">
+          <div class="vp" id="vp" tabindex="0" aria-label="Riptide lander, 3D. Left and right arrow keys spin it.">
+            <!-- EDIT: the lander is assets/lander.glb, built from the SolidWorks assembly by _source/cad/make.sh, and drawn in the canvas.
+                 Nephas is a lathe of its outline (_source/cad/nephas_profile.py). The svgs above and below the canvas hold the plume and effects;
+                 assets/lander-poster.webp shows until the model has loaded, and stays if WebGL is off. -->
+            <svg class="scene" id="ground" viewBox="-1902 -90 4000 1010" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><radialGradient id="pShadow"><stop offset="0" style="stop-color:var(--shade)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--shade)" stop-opacity="0"/></radialGradient></defs>
+              <g class="gfx"><ellipse id="shadow" cx="98" cy="849" rx="215" ry="40" fill="url(#pShadow)"/></g>
+                          <!-- the plume sits under the canvas so the legs pass in front of it; effects are drawn around the old anchor points (nozzle exit 98,735; ground 849); the script moves and scales these groups onto the 3D engine -->
+              <g class="nfx">
+              <!-- plume matched to the Nephas static-fire photo: translucent pink core, salmon haze, soft shock knots about 2 exit diameters apart -->
+              <g clip-path="url(#aboveGround)">
+              <g id="plume" opacity="0" mask="url(#plumeFade)">
+                <path id="haze" fill="url(#pHazeH)" d="M85 735C77 776 66 860 50 965H146C130 860 119 776 111 735Z"/>
+                <path fill="url(#pVioletH)" d="M89 735C88 744 88.5 752 90 762H106C107.5 752 108 744 107 735Z"/>
+                <path id="core" fill="url(#pCoreH)" d="M90.5 735C89 776 88 860 86 965H110C108 860 107 776 105.5 735Z"/>
+                <g id="knots">
+                  <ellipse cx="98" cy="740" rx="8" ry="6" fill="url(#pKnot)"/>
+                  <ellipse cx="98" cy="778" rx="6.5" ry="10" fill="url(#pKnot)"/>
+                  <ellipse cx="98" cy="823" rx="6" ry="10" fill="url(#pKnot)"/>
+                  <ellipse cx="98" cy="869" rx="5.5" ry="9.5" fill="url(#pKnot)"/>
+                </g>
+              </g>
+              </g>
+              <ellipse id="spot" cx="98" cy="735.5" rx="11.5" ry="2.8" fill="url(#pMouth)" opacity="0"/>
+              <g id="torch" opacity="0"><ellipse cx="98" cy="740" rx="14" ry="22" fill="url(#pTorch)"/></g>
+              </g>
+</svg>
+            <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+            <svg class="scene" id="scene" viewBox="-1902 -90 4000 1010" preserveAspectRatio="xMidYMid slice" role="img" aria-label="3D model of the Riptide lander testbed from its SolidWorks assembly, standing on four legs with frost on its LOX lines and the Nephas engine underneath. It turns slowly and can be dragged to spin. Scrolling runs a simulated hot-fire.">
+              <defs>
+                <linearGradient id="pHazeH" x1="0" x2="1"><stop offset="0" style="stop-color:var(--ph)" stop-opacity="0"/><stop offset=".28" style="stop-color:var(--ph)" stop-opacity=".12"/><stop offset=".5" style="stop-color:var(--ph)" stop-opacity=".3"/><stop offset=".72" style="stop-color:var(--ph)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--ph)" stop-opacity="0"/></linearGradient>
+                <linearGradient id="pCoreH" x1="0" x2="1"><stop offset="0" style="stop-color:var(--pc)" stop-opacity="0"/><stop offset=".3" style="stop-color:var(--pc)" stop-opacity=".22"/><stop offset=".5" style="stop-color:var(--pc)" stop-opacity=".58"/><stop offset=".7" style="stop-color:var(--pc)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--pc)" stop-opacity="0"/></linearGradient>
+                <linearGradient id="pVioletH" x1="0" x2="1"><stop offset="0" style="stop-color:var(--pv)" stop-opacity="0"/><stop offset=".5" style="stop-color:var(--pv)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--pv)" stop-opacity="0"/></linearGradient>
+                <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+                <mask id="plumeFade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fadeV)"/></mask>
+                <clipPath id="aboveGround"><rect x="-500" y="-300" width="1200" height="1149"/></clipPath>
+                <radialGradient id="pKnot"><stop offset="0" style="stop-color:var(--pkw)" stop-opacity=".95"/><stop offset=".35" style="stop-color:var(--pk)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--pk)" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pMouth"><stop offset="0" style="stop-color:var(--pkw)"/><stop offset=".5" style="stop-color:var(--pk)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--pk)" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pPool"><stop offset="0" style="stop-color:var(--ph)" stop-opacity=".42"/><stop offset="1" style="stop-color:var(--ph)" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pGlow"><stop offset="0" style="stop-color:var(--pg);stop-opacity:var(--pg-o)"/><stop offset=".45" style="stop-color:var(--pc);stop-opacity:var(--pg-o2)"/><stop offset="1" style="stop-color:var(--pc)" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pUnder"><stop offset="0" style="stop-color:#ffa77a;stop-opacity:var(--pu-o)"/><stop offset="1" stop-color="#ff8a5a" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pCloud"><stop offset="0" style="stop-color:var(--dust)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--dust)" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pTorch"><stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff7a2c" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+                <radialGradient id="pVap"><stop offset="0" style="stop-color:var(--vap)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--vap)" stop-opacity="0"/></radialGradient>
+              </defs>
+              <image id="poster" href="assets/lander-poster.webp" x="-128.6" y="-27.4" width="457.4" height="883.2" preserveAspectRatio="none"/>
+              <g id="vapor">
+                <ellipse class="puff" cx="150" cy="94" rx="15" ry="11" fill="url(#pVap)"/>
+                <ellipse class="puff" cx="150" cy="94" rx="15" ry="11" fill="url(#pVap)"/>
+                <ellipse class="puff" cx="150" cy="94" rx="15" ry="11" fill="url(#pVap)"/>
+              </g>
+              <g id="fog">
+                <g><ellipse class="sink" cx="0" cy="0" rx="9" ry="6" fill="url(#pVap)"/></g>
+                <g><ellipse class="sink" cx="0" cy="0" rx="10" ry="6" fill="url(#pVap)"/></g>
+                <g><ellipse class="sink" cx="0" cy="0" rx="9" ry="6" fill="url(#pVap)"/></g>
+              </g>
+              <g class="gfx">
+              <g id="clouds" opacity="0">
+                <ellipse class="cl" cx="66" cy="846" rx="26" ry="11" fill="url(#pCloud)"/>
+                <ellipse class="cl" cx="44" cy="850" rx="32" ry="13" fill="url(#pCloud)"/>
+                <ellipse class="cl" cx="20" cy="853" rx="36" ry="14" fill="url(#pCloud)"/>
+                <ellipse class="cl r" cx="130" cy="846" rx="26" ry="11" fill="url(#pCloud)"/>
+                <ellipse class="cl r" cx="152" cy="850" rx="32" ry="13" fill="url(#pCloud)"/>
+                <ellipse class="cl r" cx="176" cy="853" rx="36" ry="14" fill="url(#pCloud)"/>
+              </g>
+              <ellipse id="splash" cx="98" cy="847" rx="40" ry="8" fill="url(#pPool)" opacity="0"/>
+              </g>
+              <g class="nfx">
+              <ellipse id="under" cx="98" cy="740" rx="150" ry="400" fill="url(#pUnder)" opacity="0"/>
+              <ellipse id="glow" cx="98" cy="800" rx="300" ry="320" fill="url(#pGlow)" opacity="0"/>
+              </g>
+              <g id="hint"><text x="98" y="914" text-anchor="middle">Scroll to fire</text><text class="sub" x="98" y="938" text-anchor="middle">Drag to spin</text></g>
+              <g id="parts" aria-hidden="true"></g>
+            </svg>
+            <ol class="rail" id="rail" aria-label="Lander sections"></ol>
+            <div class="lens" id="lens" aria-hidden="true"><div class="paper"></div><img src="assets/pnid.webp" alt="" width="1362" height="3552" decoding="async"></div>
+            <p class="lens-tag" id="lens-tag" aria-live="polite"></p>
+            <div class="hud" id="hud">
+              <p class="t" id="h-t">T−5.0 s</p>
+              <p class="ph" id="h-ph">Pressurizing</p>
+              <dl>
+                <div><dt>Throttle</dt><dd id="h-thr">—</dd></div>
+                <div><dt>Thrust</dt><dd><span id="h-f">—</span> <small>lbf</small></dd></div>
+                <div><dt>Chamber</dt><dd><span id="h-pc">—</span> <small>psia</small></dd></div>
+                <div><dt>Height</dt><dd><span id="h-h">—</span> <small>ft</small></dd></div>
+              </dl>
+              <p class="sim">Simulated sequence</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="tb">
+          <div><span>Title</span>Riptide lander testbed</div>
+          <div><span>Drawn</span>K. Samra</div>
+          <div><span>P&amp;ID</span>Version 5</div>
+          <div><span>Sheet</span>1 of 1</div>
+        </figcaption>
+      </figure>
+
+      <div class="notes">
+        <h2>Notes</h2>
+        <ol>
+          <li>Propellants are liquid oxygen and liquid methane.</li>
+          <li>The Nephas engine throttles from 2,000 to 500 lbf.</li>
+          <li>Chamber pressure runs from 500 to 125 psia.</li>
+          <li>The lander stands 16 ft tall and weighs 1,300 lb with propellant.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.head h2,.band>.wrap>h2{font-size:clamp(40px,6vw,76px)}
+.count{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(36px,4vw,56px) clamp(24px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.art{margin:0;border:1.5px solid var(--ink);background-color:var(--paper)}
+.art svg{width:100%;height:auto}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:6px 6px 6px 12px;border-top:1.5px solid var(--ink);font-size:14px}
+.lbl{display:grid}
+.lbl>span{grid-area:1/1}
+.revs{display:flex;flex:none}
+.revs button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 14px/1 var(--text);cursor:pointer}
+.revs button+button{margin-left:-1.5px}
+.revs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.card .before,.card .after{transition:opacity .25s}
+.card .after,.card[data-revs=b] .before{opacity:0}
+.card[data-revs=b] .after{opacity:1}
+@media (hover:hover){.card[data-revs=a] .art:hover .before{opacity:0}.card[data-revs=a] .art:hover .after{opacity:1}}
+.card h3{margin-top:22px;font-size:clamp(22px,2.3vw,30px)}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{color:var(--lox)}
+.where{margin-top:6px;color:var(--muted);font-size:15px}
+.desc{max-width:58ch;margin-top:12px}
+.more{display:inline-block;margin-top:14px;padding-block:6px;color:var(--lox);font-weight:700;text-underline-offset:4px}
+.status{margin-top:16px;color:var(--muted);font-weight:700}
+/* drawings on the project cards */
+.dwg text{font:700 13px var(--text);fill:var(--ink)}
+.dwg .sm{font-weight:400;font-size:12px}
+.dwg .big{font:800 17px var(--display);font-stretch:125%}
+.dwg .note{font-weight:400;font-size:12px;fill:var(--muted)}
+.dwg .pt-l{font-size:10px}
+.dwg .big.s15{font-size:15px}
+.dwg .shell,.dwg .box,.dwg .pt{fill:var(--paper)}
+.dwg .box,.dwg .pt{stroke:var(--ink);stroke-width:2.5}
+.dwg .ol{fill:none;stroke:var(--ink);stroke-width:2.5}
+.dwg .shade{fill:var(--ink);opacity:.07}
+.dwg .neck,.dwg .inj{fill:var(--ink)}
+.dwg .v{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.dwg .thin{fill:none;stroke:var(--ink);stroke-width:2}
+.dwg .ln{fill:none;stroke-width:4;stroke-linejoin:round}
+.dwg .gn2{stroke:var(--ink)}
+.dwg .lox{stroke:var(--lox)}
+.dwg .lng{stroke:var(--fuel)}
+.dwg .lq.lox{fill:var(--lox-tint);stroke:none}
+.dwg .lq.lng{fill:var(--fuel-tint);stroke:none}
+.dwg .srf{stroke-width:2.5}
+.dwg .body{fill:url(#metal);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.dwg .regen{fill:none;stroke:var(--ink);stroke-width:1;opacity:.3}
+.dwg .edge{fill:none;stroke:#fff;stroke-width:2;opacity:.85}
+.m-a{stop-color:var(--metal-a)}.m-b{stop-color:var(--metal-b)}
+@media (max-width:600px){.dwg text{font-size:16px}.dwg .sm,.dwg .note{font-size:15px}.dwg .big{font-size:20px}.dwg .big.s15{font-size:18px}.dwg .pt-l{font-size:13px}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>projects</h2><p class="count">2 projects shown</p></div>
+    <div class="cards">
+
+      <article class="card" data-revs="a">
+        <figure class="art grid-bg">
+          <svg class="dwg" viewBox="0 0 480 300" role="img" aria-label="GN2 pressurization. Rev A uses one bottle and one manifold inlet. Rev B uses two bottles on separate lines into two manifold inlets.">
+            <defs>
+              <clipPath id="k1-lox"><rect x="236" y="120" width="56" height="110" rx="28"/></clipPath>
+              <clipPath id="k1-lng"><rect x="316" y="120" width="56" height="110" rx="28"/></clipPath>
+            </defs>
+            <g transform="translate(40 25)">
+            <path class="ln gn2" d="M300 80V100M264 120V100H344V120"/>
+            <rect class="shell" x="236" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lox" x="236" y="150" width="56" height="80" clip-path="url(#k1-lox)"/>
+            <rect class="ol" x="236" y="120" width="56" height="110" rx="28"/>
+            <text class="big s15" x="264" y="188" text-anchor="middle">LOX</text>
+            <rect class="shell" x="316" y="120" width="56" height="110" rx="28"/>
+            <rect class="lq lng" x="316" y="156" width="56" height="74" clip-path="url(#k1-lng)"/>
+            <rect class="ol" x="316" y="120" width="56" height="110" rx="28"/>
+            <text class="big s15" x="344" y="188" text-anchor="middle">LNG</text>
+            <rect class="box" x="280" y="40" width="40" height="40" rx="3"/>
+            <text class="note" x="300" y="30" text-anchor="middle">manifold</text>
+            <g class="before">
+              <path class="ln gn2" d="M66 96V60H280"/>
+              <rect class="neck" x="60" y="96" width="12" height="8"/>
+              <rect class="shell" x="46" y="104" width="40" height="120" rx="20"/>
+              <rect class="ol" x="46" y="104" width="40" height="120" rx="20"/>
+              <text x="66" y="168" text-anchor="middle">GN2</text>
+              <use class="v" href="#vv" x="66" y="82"/>
+              <use class="v" href="#vh" x="180" y="60"/>
+            </g>
+            <g class="after">
+              <path class="ln gn2" d="M50 96V50H280"/>
+              <path class="ln gn2" d="M116 96V70H280"/>
+              <rect class="neck" x="44" y="96" width="12" height="8"/>
+              <rect class="shell" x="30" y="104" width="40" height="120" rx="20"/>
+              <rect class="ol" x="30" y="104" width="40" height="120" rx="20"/>
+              <text x="50" y="160" text-anchor="middle">GN2</text><text class="sm" x="50" y="176" text-anchor="middle">1</text>
+              <rect class="neck" x="110" y="96" width="12" height="8"/>
+              <rect class="shell" x="96" y="104" width="40" height="120" rx="20"/>
+              <rect class="ol" x="96" y="104" width="40" height="120" rx="20"/>
+              <text x="116" y="160" text-anchor="middle">GN2</text><text class="sm" x="116" y="176" text-anchor="middle">2</text>
+              <use class="v" href="#vv" x="50" y="82"/>
+              <use class="v" href="#vv" x="116" y="84"/>
+              <use class="v" href="#vh" x="196" y="50"/>
+              <use class="v" href="#vh" x="166" y="70"/>
+            </g>
+            </g>
+          </svg>
+          <figcaption class="strip">
+            <span class="lbl"><span class="before">Rev A: one GN2 inlet</span><span class="after">Rev B: two GN2 inlets</span></span>
+            <span class="revs" role="group" aria-label="Show revision">
+              <button type="button" data-rev="a" aria-pressed="true">Rev A</button>
+              <button type="button" data-rev="b" aria-pressed="false">Rev B</button>
+            </span>
+          </figcaption>
+        </figure>
+        <h3><a href="projects/dual-inlet-gn2.html">Dual-inlet GN2 pressurization</a></h3>
+        <p class="where">Riptide lander testbed, SEDS UCSD</p>
+        <p class="desc">Reworked the pressurant supply from one GN2 bottle and inlet to two bottles on separate lines, so pressurization keeps up with the engine's higher flow requirements.</p>
+        <a class="more" href="projects/dual-inlet-gn2.html">Read the write-up</a>
+      </article>
+
+      <article class="card">
+        <figure class="art grid-bg">
+          <svg class="dwg" viewBox="0 0 480 300" role="img" aria-label="LOX and LNG tanks, pressurized with GN2 from above, feeding the engine through the main oxidizer and main fuel valves">
+            <defs>
+              <clipPath id="k2-lox"><rect x="112" y="24" width="56" height="100" rx="28"/></clipPath>
+              <clipPath id="k2-lng"><rect x="232" y="24" width="56" height="100" rx="28"/></clipPath>
+            </defs>
+            <g transform="translate(40 25)">
+            <path class="ln gn2" d="M140 -25V24M260 -25V24"/>
+            <text class="note" x="272" y="12">GN2 from manifold</text>
+            <path class="ln lox" d="M140 124V170H188V188"/>
+            <path class="ln lng" d="M260 124V170H212V188"/>
+            <rect class="shell" x="112" y="24" width="56" height="100" rx="28"/>
+            <rect class="lq lox" x="112" y="50" width="56" height="74" clip-path="url(#k2-lox)"/>
+            <rect class="ol" x="112" y="24" width="56" height="100" rx="28"/>
+            <text class="big s15" x="140" y="86" text-anchor="middle">LOX</text>
+            <rect class="shell" x="232" y="24" width="56" height="100" rx="28"/>
+            <rect class="lq lng" x="232" y="56" width="56" height="68" clip-path="url(#k2-lng)"/>
+            <rect class="ol" x="232" y="24" width="56" height="100" rx="28"/>
+            <text class="big s15" x="260" y="86" text-anchor="middle">LNG</text>
+            <use class="v" href="#vv" x="140" y="148"/>
+            <text class="sm" x="153" y="152">MOV</text>
+            <use class="v" href="#vv" x="260" y="148"/>
+            <text class="sm" x="273" y="152">MFV</text>
+            <rect class="inj" x="180" y="188" width="40" height="8" rx="2"/>
+            <path class="body" d="M184 196H216V216C216 223 207 226 206 229C209 236 219 243 224 248H176C181 243 191 236 194 229C193 226 184 223 184 216Z"/>
+            </g>
+          </svg>
+          <figcaption class="strip"><span>LOX and LNG feed, simplified</span></figcaption>
+        </figure>
+        <h3>LOX / LNG propellant feed</h3>
+        <p class="where">Riptide lander testbed, SEDS UCSD</p>
+        <p class="desc">Feed system for the lander's deep-throttling methalox engine, from the tanks through the main valves to the injector.</p>
+        <p class="status">Write-up in progress</p>
+      </article>
+
+      <!-- EDIT: to add a project, copy this block, remove the comment marks, and fill it in.
+      <article class="card">
+        <figure class="art grid-bg">
+          <img src="assets/your-project.jpg" alt="Describe the photo">
+          <figcaption class="strip"><span>Caption for the image</span></figcaption>
+        </figure>
+        <h3><a href="projects/your-project.html">Project name</a></h3>
+        <p class="where">Team, class or company</p>
+        <p class="desc">One or two sentences: what it is and what you did.</p>
+        <a class="more" href="projects/your-project.html">Read the write-up</a>
+      </article>
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.me{position:relative;max-width:400px;aspect-ratio:4/5;margin:0;overflow:hidden;background:var(--band)}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 clamp(72px,10vw,150px)/1 var(--display);font-stretch:125%}
+.bio p{max-width:60ch;font-size:17px}
+.bio p+p{margin-top:16px}
+.bio .first{font-size:clamp(19px,1.8vw,23px);line-height:1.45}
+.fluids{width:100%;margin-top:36px;border-collapse:collapse;font-size:15px}
+.fluids caption{padding-bottom:10px;text-align:left;font-weight:700}
+.fluids th{padding:6px 12px 6px 0;border-bottom:1.5px solid var(--ink);color:var(--muted);font-size:13px;font-weight:400;text-align:left}
+.fluids td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.sw{display:inline-block;width:26px;height:5px;margin-right:10px;vertical-align:middle;background:var(--ink)}
+.sw.lox{background:var(--lox)}.sw.lng{background:var(--fuel)}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.me{max-width:280px}}
+@media (max-width:600px){
+  .fluids thead{display:none}
+  .fluids tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+  .fluids td{display:flow-root;padding:3px 0 3px 7.5em;border:0}
+  .fluids td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--muted)}
+}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>hello!</h2>
+    <div class="about">
+      <figure class="me">
+        <!-- EDIT: save a photo as assets/karnvir.jpg (portrait, about 800 x 1000). Until then the monogram shows. -->
+        <img src="assets/karnvir.jpg" alt="Karnvir Samra" width="800" height="1000" onerror="this.remove()">
+        <span aria-hidden="true">KS</span>
+      </figure>
+      <div class="bio">
+        <p class="first">My part of the Riptide lander is everything between the tanks and the injector: the lines, the valves, and the GN2 pressurant that pushes liquid oxygen and liquid methane into an engine that throttles.</p>
+        <p><span class="slot">Add a few sentences about you: where you're from, what got you into rockets, and what you do away from the test stand.</span></p>
+        <table class="fluids">
+          <caption>Fluids I work with</caption>
+          <thead><tr><th>Fluid</th><th>Job</th><th>Condition</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Fluid"><i class="sw lox"></i>Liquid oxygen</td><td data-l="Job">Oxidizer</td><td data-l="Condition">Cryogenic, boils at −183&nbsp;°C</td></tr>
+            <tr><td data-l="Fluid"><i class="sw lng"></i>Liquid methane</td><td data-l="Job">Fuel</td><td data-l="Condition">Cryogenic, boils at −162&nbsp;°C</td></tr>
+            <tr><td data-l="Fluid"><i class="sw"></i>Gaseous nitrogen</td><td data-l="Job">Pressurant</td><td data-l="Condition">High-pressure gas, two bottles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<style>
+.tl{max-width:900px;margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none;border-left:1.5px solid var(--ink)}
+.tl li{position:relative;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:6px 32px;padding:0 0 44px 30px}
+.tl li:last-child{padding-bottom:4px}
+.tl li::before{content:"";position:absolute;left:-8.5px;top:7px;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tl li:first-child::before{border-color:var(--fuel);background:var(--fuel)}
+.when{font:800 clamp(22px,2.4vw,30px)/1.05 var(--display);font-stretch:125%}
+.tl h3{font-size:20px;font-stretch:100%;font-weight:700;line-height:1.25}
+.org{margin-top:4px;color:var(--muted)}
+.tl p+p{margin-top:8px}
+.tl .what{max-width:60ch}
+.tbx{margin-top:56px;font:700 15px var(--text);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{padding:7px 12px;border:1.5px solid var(--ink);font-size:14px}
+.chips li.slot{border-style:dashed;box-shadow:none}
+@media (max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>experience</h2>
+    <ol class="tl">
+      <li>
+        <p class="when">2025–now</p>
+        <div>
+          <h3>Propellant feed systems engineer</h3>
+          <p class="org">SEDS UCSD, Riptide lander testbed</p>
+          <p class="what">Led the redesign of the pressurization system for a methalox, 2,000 lbf, pressure-fed, self-landing rocket, adding dual GN2 inlets to meet the new mass flow requirements. Drew the P&amp;IDs, fittings diagrams and CAD, machined throttle valve stem extensions, built test GSE, and helped run leak checks, cold flows and hot fires.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">2025–26</p>
+        <div>
+          <h3>Design and simulation engineer</h3>
+          <p class="org">Rocket Propulsion Laboratory at UCSD</p>
+          <p class="what">Led a small team to design, simulate and build a G-class rocket. Optimized a low-drag fin can with SolidWorks CFD, then flew it at Friends of Amateur Rocketry.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">2023–25</p>
+        <div>
+          <h3>Lead cybersecurity engineer</h3>
+          <p class="org">SkillsUSA California</p>
+          <p class="what">2025 state champion out of 700+ students, then 10th at nationals in Atlanta. Led Linux hardening and firewall work.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">2028</p>
+        <div>
+          <h3>B.S. Aerospace Engineering</h3>
+          <p class="org">UC San Diego, expected June 2028</p>
+          <p class="what">Coursework in aerospace materials, statics and dynamics, MATLAB for engineering analysis, and fluids and thermodynamics.</p>
+        </div>
+      </li>
+      <!-- EDIT: copy an <li> block for each new role or award. Newest goes first. -->
+    </ol>
+    <h3 class="tbx">Toolbox</h3>
+    <ul class="chips">
+      <li>P&amp;ID design</li>
+      <li>Pressurization systems</li>
+      <li>Cryogenic propellant feed</li>
+      <li>SolidWorks</li>
+      <li>Onshape</li>
+      <li>MATLAB</li>
+      <li>ANSYS Fluent</li>
+      <li>FEA</li>
+      <li>Test stand design</li>
+      <li>Ground support equipment</li>
+      <li>Machining</li>
+      <li>3D printing</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.say{background:var(--band);color:#fff}
+.say :focus-visible{outline-color:#fff}
+.say h2{font-size:clamp(40px,6vw,76px)}
+.say-l{max-width:52ch;margin-top:16px;font-size:17px}
+.mail{display:inline-block;margin-top:clamp(24px,4vw,40px);padding-bottom:4px;border-bottom:3px solid rgba(255,255,255,.5);color:#fff;font:800 clamp(24px,5.4vw,76px)/1.08 var(--display);font-stretch:112%;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{border-bottom-color:#fff}
+.say .ctas{margin-top:28px}
+.say .btn{border-color:#fff;background:#fff;color:#000}
+.say .btn:hover{background:#000;border-color:#000;color:#fff}
+.say .btn.ghost{background:transparent;color:#fff}
+.say .btn.ghost:hover{background:#fff;color:#000;border-color:#fff}
+.say blockquote{max-width:58ch;margin:clamp(64px,9vw,112px) 0 0;font-size:17px}
+.say cite{display:block;margin-top:8px;font-style:normal;opacity:.85}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
+.fine a{text-underline-offset:3px}
+</style>
+<section class="band say" id="contact">
+  <div class="wrap">
+    <h2>say hi</h2>
+    <p class="say-l">Open to internships in propulsion and fluid systems. Pressure puns welcome.</p>
+    <!-- EDIT: change the address in both places (href and text) -->
+    <a class="mail" id="mail" href="mailto:karnvirsamra07@gmail.com">karnvirsamra07@gmail.com</a>
+    <div class="ctas">
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <!-- EDIT: your LinkedIn URL -->
+      <a class="btn ghost" href="https://www.linkedin.com/in/karnvirsamra">LinkedIn</a>
+      <a class="btn ghost" href="resume.pdf">Résumé</a>
+    </div>
+    <blockquote>
+      <p>“Conquer your mind and conquer the world.”</p>
+      <cite>Guru Nanak</cite>
+    </blockquote>
+    <div class="fine">
+      <span>© <span data-year>2026</span> Karnvir Samra</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+for(const e of $$('[data-year]'))e.textContent=new Date().getFullYear();
+
+// header turns solid once you scroll
+const hdr=$('#hdr');
+const solid=()=>hdr.classList.toggle('solid',scrollY>24);
+addEventListener('scroll',solid,{passive:true});solid();
+
+// phone menu
+const menu=$('#menu'),mb=$('#menu-btn');
+const setMenu=open=>{menu.hidden=!open;mb.setAttribute('aria-expanded',String(open));document.documentElement.style.overflow=open?'hidden':'';if(open)$('[data-close]',menu).focus()};
+mb.addEventListener('click',()=>setMenu(true));
+menu.addEventListener('click',e=>{if(e.target.closest('[data-close]')){setMenu(false);mb.focus()}else if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
+
+// rev A / rev B on project drawings
+for(const card of $$('[data-revs]')){
+  const bs=$$('[data-rev]',card);
+  for(const b of bs)b.addEventListener('click',()=>{card.dataset.revs=b.dataset.rev;for(const x of bs)x.setAttribute('aria-pressed',String(x===b))});
+}
+
+// copy email
+const cp=$('#copy'),mail=$('#mail');
+cp.addEventListener('click',async()=>{
+  const t=mail.textContent.trim();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  cp.textContent=ok?'Copied':'Email selected';
+  setTimeout(()=>cp.textContent='Copy email',2200);
+});
+
+}
+</script>
+<script type="module">
+// ---------- Lander hero ----------
+// The lander is the SolidWorks assembly (assets/lander.glb), drawn with three.js in metres, y up, the ground at y = GROUND.
+// The svg above the canvas keeps the plume and the other effects in the old drawing units (4.3 per inch), drawn around
+// a nozzle exit at (98, 735) and a ground line at 849; layout() moves and scales those groups onto the projected engine.
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vp=$('#vp');
+if(vp){
+const GROUND=-0.887, TOP=3.685, FLANGE=-0.0667;             // foot pads, top of the GN2 bottles, Nephas mounting face (m)
+const NEPHAS=[[0.0576,0.0458],[0.0576,0.0422],[0.0583,0.0386],[0.0576,0.0351],[0.0576,0.0315],[0.054,0.0279],[0.0533,0.0243],[0.0547,0.0207],[0.0583,0.0172],[0.0619,0.0136],[0.0655,0.01],[0.069,0.0064],[0.0733,0.0029],[0.0741,-0.0007],[0.0762,-0.0043],[0.0762,-0.0079],[0.0762,-0.0114],[0.0755,-0.015],[0.0748,-0.0186],[0.0719,-0.0222],[0.069,-0.0258],[0.0669,-0.0293],[0.0655,-0.0329],[0.064,-0.0365],[0.0626,-0.0401],[0.0612,-0.0436],[0.0597,-0.0472],[0.0583,-0.0508],[0.0576,-0.0544],[0.0569,-0.058],[0.0569,-0.0615],[0.0562,-0.0651],[0.0562,-0.0687],[0.0562,-0.0723],[0.0562,-0.0758],[0.0562,-0.0794],[0.0562,-0.083],[0.0562,-0.0866],[0.0562,-0.0902],[0.0562,-0.0937],[0.0562,-0.0973],[0.0569,-0.1009],[0.0569,-0.1045],[0.0562,-0.108],[0.0562,-0.1116],[0.0562,-0.1152],[0.0569,-0.1188],[0.0569,-0.1223],[0.0569,-0.1259],[0.0569,-0.1295],[0.0569,-0.1331],[0.0569,-0.1367],[0.0569,-0.1402],[0.0569,-0.1438],[0.0569,-0.1474],[0.0569,-0.151],[0.0569,-0.1545],[0.0569,-0.1581],[0.0569,-0.1617],[0.0562,-0.1653],[0.0547,-0.1689],[0.0526,-0.1724],[0.0504,-0.176],[0.0476,-0.1796],[0.0447,-0.1832],[0.0419,-0.1867],[0.039,-0.1903],[0.0361,-0.1939],[0.034,-0.1975],[0.0318,-0.2011],[0.0304,-0.2046],[0.029,-0.2082],[0.029,-0.2118],[0.0304,-0.2154],[0.0333,-0.2189],[0.0361,-0.2225],[0.0383,-0.2261],[0.0404,-0.2297],[0.0426,-0.2333],[0.0447,-0.2368],[0.0461,-0.2404],[0.0483,-0.244],[0.0497,-0.2476],[0.0512,-0.2511],[0.0533,-0.2547],[0.0547,-0.2583],[0.0562,-0.2619],[0.0576,-0.2654],[0.059,-0.269],[0.0612,-0.2726],[0.0648,-0.2762],[0.0683,-0.2798],[0.0712,-0.2833],[0.0733,-0.2869],[0.0741,-0.2876]];                                    // [radius, height above the flange] from _source/cad/nephas_profile.py
+const THROAT=71, EXIT=FLANGE+NEPHAS[NEPHAS.length-1][1];
+const U=169;                                                 // drawing units per metre
+const HOVER=70;                                              // hover height in drawing units (about 1.4 ft)
+const IDLE=reduce?0:2*Math.PI/90;                            // idle spin: one turn every 90 s
+// Zones run top to bottom. Each maps to a window of the P&ID, in P&ID pixels at 80 dpi: [left, right, top, bottom].
+// parts: boxes around the zone's hardware, [x0, x1, y0, y1, z0, z1] in metres on the vehicle (measured from the assembly),
+// outlined while the zone is open. A zone with h covers that height band; a zone with pick is found by pointing at its
+// parts instead, because they share heights with other zones. a = where its rail label sits; c = the outline colour.
+// The upper tank is LNG (right half of the P&ID), the lower tank is LOX (left half).
+const ZONES=[
+  {k:'A',short:'Solenoid manifold',name:'Solenoid manifold: valves S1 to S10 on the 200 psi line',h:[3.14,3.76],a:3.42,win:[450,590,555,760],c:'ink',
+   parts:[[-.065,.168,3.383,3.516,.004,.225],[-.168,.065,3.383,3.516,-.225,-.004]]},
+  {k:'B',short:'GN2 bottles',name:'GN2 bottles, isolation valves, PT and TC',pick:1,back:-.25,a:2.95,win:[395,665,115,310],c:'ink',
+   parts:[[.205,.515,2.164,3.685,-.006,.304],[-.515,-.205,2.164,3.685,-.304,.006]]},
+  {k:'C',short:'LNG tank',name:'LNG tank, fill and vents',h:[2.04,3.14],a:2.6,win:[489,716,478,752],c:'fuel',parts:[[-.222,.222,2.038,3.14,-.222,.222]]},
+  {k:'D',short:'LNG valve',name:'LNG main valve and purge',h:[1.77,2.04],a:1.9,win:[500,700,930,1025],c:'fuel',parts:[[.025,.21,1.786,2.013,-.21,.113]]},
+  {k:'E',short:'LOX tank',name:'LOX tank, fill and vents',h:[.67,1.77],a:1.3,win:[304,530,478,752],c:'lox',parts:[[-.171,.171,.667,1.769,-.171,.171]]},
+  {k:'F',short:'LNG flow',name:'LNG venturi, throttle valve, three pressure transducers and a thermocouple',pick:1,tv:2,a:.86,win:[575,675,1032,1170],c:'fuel',
+   parts:[[-.149,-.096,.646,.908,-.26,-.207],[-.285,.102,.985,1.047,-.245,-.2],[-.154,.17,.065,.276,-.266,.027]]},
+  {k:'G',short:'LOX valve',name:'LOX main valve and purge',h:[.44,.67],a:.56,win:[330,530,930,1025],c:'lox',parts:[[-.21,0,.447,.674,-.21,.112]]},
+  {k:'H',short:'LOX flow',name:'LOX venturi, throttle valve, three pressure transducers and a thermocouple',pick:1,tv:2,a:.26,win:[362,470,1032,1170],c:'lox',
+   parts:[[.095,.149,.269,.493,.207,.26],[.097,.142,.635,.812,.207,.47],[-.17,.154,.065,.276,-.027,.266]]},
+  {k:'I',short:'Engine',name:'Torch igniter and Nephas engine',h:[EXIT,.07],a:-.17,win:[380,660,1140,1270],c:'ink',parts:[[-.076,.076,EXIT,-.021,-.076,.076]]},
+];
+const FLOW=ZONES.flatMap((z,i)=>z.tv!=null?[i]:[]);          // below the LOX valve, the throttle valve facing you picks the side
+const VENT=[0.17,3.47,0.13], FOG=[[-0.13,0.98,0.14],[-0.19,0.58,0.06],[0.18,0.64,0.11]]; // where vapour leaves the vehicle
+const PX0=262,PY0=98,PW=454,PH=1184;   // the P&ID image covers this window, at 3x
+const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>x*x*(3-2*x);
+const scene=$('#scene'),hero=$('#top'),run=$('.run'),canvas=$('#gl');
+const lens=$('#lens'),lensImg=$('#lens img'),tag=$('#lens-tag'),rail=$('#rail');
+const poster=$('#poster'),nfx=$$('.nfx'),gfx=$$('.gfx'),hintG=$('#hint'),clipR=$('#aboveGround rect'),fogG=$$('#fog > g'),vapor=$('#vapor');
+const pinned=matchMedia('(min-width:861px) and (min-height:620px)');
+
+// ---- projection: the 3D camera once it is up, a flat stand-in matched to the poster before that ----
+let W=1,H=1,S=1;                       // viewport in px, px per drawing unit (the svg uses slice, so S follows the height)
+const toPx=(X,Y)=>[W/2+(X-98)*S,H/2+(Y-415)*S], toSvg=(x,y)=>[98+(x-W/2)/S,415+(y-H/2)/S];
+const FLAT={u:178.4,g:805};                   // poster mode: drawing units per metre and the ground line
+let three=null,ang=0.62,liftM=0,jx=0,jy=0,nudge=0;   // nudge: metres the lander sits left of centre on narrow screens
+function proj(x,y,z){                  // vehicle-frame point (already spun and lifted) to drawing units
+  if(three){const v=three.v.set(x,y,z).project(three.cam);return toSvg((v.x+1)/2*W,(1-v.y)/2*H)}
+  return[98+(x-nudge)*FLAT.u,FLAT.g-(y-GROUND)*FLAT.u+z*0]
+}
+const spun=(x,y,z)=>{const c=Math.cos(ang),s=Math.sin(ang);return[x*c+z*s+jx,y+liftM+jy,-x*s+z*c]};
+function onAxis(px,py){                // pointer to height on the vehicle and offset from its centre line (m)
+  if(three){
+    const {cam,ray,v,plane,hit}=three;v.set(px/W*2-1,-(py/H*2-1),.5);ray.setFromCamera(v,cam);
+    if(!ray.ray.intersectPlane(plane,hit))return null;return{h:hit.y-liftM,d:hit.x}
+  }
+  const [X,Y]=toSvg(px,py);return{h:GROUND+(FLAT.g-Y)/FLAT.u,d:(X-98)/FLAT.u+nudge}
+}
+
+// ---- layout: frame the camera, then anchor the effect groups on the engine ----
+let NX=98,NY=735,K=1,G=849,lx=0;
+function frameCamera(){
+  const {cam}=three;cam.aspect=W/H;cam.updateProjectionMatrix();
+  let yT=1.3,D=22;const el=.1,sx=nudge;
+  for(let i=0;i<40;i++){
+    cam.position.set(sx,yT+D*Math.sin(el),D*Math.cos(el));cam.lookAt(sx,yT,0);cam.updateMatrixWorld();
+    const t=proj(0,TOP,0)[1],g=proj(0,GROUND,0)[1],span=g-t;
+    D*=span/829;yT-=((t+g)/2-390.5)/(span/(TOP-GROUND));
+  }
+}
+function layout(){
+  W=vp.clientWidth;H=vp.clientHeight;S=Math.max(W/4000,H/1010);
+  nudge=W<560?.28*Math.min(1,(560-W)/170):0;          // keep the GN2 bottles clear of the telemetry box
+  poster.setAttribute('transform',`translate(${(-nudge*FLAT.u).toFixed(1)} 0)`);
+  if(three){three.r.setSize(W,H,false);frameCamera()}
+  const sv=liftM;liftM=0;
+  const n=proj(0,EXIT,0),n2=proj(0,EXIT+.1,0);
+  NX=n[0];NY=n[1];K=(n[1]-n2[1])/.1/U;G=735+(proj(0,GROUND,0)[1]-NY)/K;
+  liftM=sv;
+  const nt=`translate(${NX.toFixed(2)} ${NY.toFixed(2)}) scale(${K.toFixed(4)}) translate(-98 -735)`;
+  const gt=`translate(${NX.toFixed(2)} ${(NY+(G-735)*K).toFixed(2)}) scale(${K.toFixed(4)}) translate(-98 -849)`;
+  for(const e of nfx)e.setAttribute('transform',nt);
+  for(const e of gfx)e.setAttribute('transform',gt);
+  hintG.setAttribute('transform',gt);
+  clipR.setAttribute('height',(G+300).toFixed(1));
+  const u=K*U*S;                       // px per metre
+  lx=W/2-.31*u;
+  const rw=Math.min(140,lx-34),tight=rw<78||W<440,w=tight?24:rw;
+  rail.classList.toggle('tight',tight);
+  rail.style.setProperty('--rw',w+'px');rail.style.setProperty('--reach',Math.max(6,lx-w-12)+'px');
+  placeRail();
+}
+function placeRail(){railItems.forEach((li,i)=>{li.style.top=toPx(0,proj(0,ZONES[i].a+liftM,0)[1])[1].toFixed(1)+'px'})}
+
+// ---- zone rail, P&ID lens and part outlines ----
+rail.innerHTML=ZONES.map((z,i)=>`<li data-i="${i}"><button type="button" aria-label="Show the P&ID for ${z.name}"><span>${z.short}</span><b>${z.k}</b></button></li>`).join('');
+const railItems=$$('li',rail);
+const mag=()=>innerWidth<=600?.8:1;
+const sizeImg=()=>{const m=mag();lensImg.style.width=PW*m+'px';lensImg.style.height=PH*m+'px'};
+let lensOn=false,zi=-1,lensRaf=0,lastPtr=null,anchorZ=-1;const cur={x:0,y:0},tgt={x:0,y:0},lp={x:0,y:0};
+const partsG=$('#parts');let partEls=[];
+function boxes(z){                     // each part box on screen (px) and how far it sits toward the camera (m)
+  return z.parts.map(b=>{
+    let l=1e9,r=-1e9,t=1e9,bt=-1e9;
+    for(let i=0;i<8;i++){const [X,Y]=toPx(...proj(...spun(b[i&1],b[2+(i>>1&1)],b[4+(i>>2&1)])));if(X<l)l=X;if(X>r)r=X;if(Y<t)t=Y;if(Y>bt)bt=Y}
+    const q=spun((b[0]+b[1])/2,0,(b[4]+b[5])/2);
+    return{l,r,t,b:bt,near:q[2],x:q[0]-jx};
+  });
+}
+const hidden=(z,b)=>b.near<(z.back??-.08)&&Math.abs(b.x)<.24;   // round the back of the tanks
+function showParts(i){
+  partsG.replaceChildren();partEls=[];
+  if(i<0)return;
+  const z=ZONES[i],ns='http://www.w3.org/2000/svg';partsG.style.color=`var(--${z.c})`;
+  for(const _ of z.parts){const f=document.createElementNS(ns,'rect'),p=document.createElementNS(ns,'path');f.setAttribute('class','pf');p.setAttribute('class','pc');partsG.append(f,p);partEls.push([f,p])}
+  const ld=document.createElementNS(ns,'path');ld.setAttribute('class','lead');partsG.append(ld);
+  placeParts();
+}
+function placeLeader(px,py,d){          // from the edge of the lens to the point being looked at
+  const ld=partsG.querySelector('.lead');if(!ld)return;
+  const dx=px-lp.x,dy=py-lp.y,n=Math.hypot(dx,dy);
+  if(n<d/2+6){ld.removeAttribute('d');return}
+  const [x0,y0]=toSvg(lp.x+dx/n*d/2,lp.y+dy/n*d/2),[x1,y1]=toSvg(px,py),r=3/S;
+  ld.setAttribute('d',`M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}m${-r} 0a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`);
+}
+function placeParts(){                 // corner marks around each part, kept on it as the lander turns and lifts
+  if(zi<0||!partEls.length)return;
+  const z=ZONES[zi],f1=v=>v.toFixed(1);
+  boxes(z).forEach((b,j)=>{
+    const [f,p]=partEls[j],e=5,[l,t]=toSvg(b.l-e,b.t-e),[r,bt]=toSvg(b.r+e,b.b+e),k=Math.min(12/S,(r-l)/3,(bt-t)/3),back=hidden(z,b);
+    f.setAttribute('x',f1(l));f.setAttribute('y',f1(t));f.setAttribute('width',f1(r-l));f.setAttribute('height',f1(bt-t));
+    p.setAttribute('d',`M${f1(l)} ${f1(t+k)}V${f1(t)}H${f1(l+k)}M${f1(r-k)} ${f1(t)}H${f1(r)}V${f1(t+k)}M${f1(r)} ${f1(bt-k)}V${f1(bt)}H${f1(r-k)}M${f1(l+k)} ${f1(bt)}H${f1(l)}V${f1(bt-k)}`);
+    f.classList.toggle('back',back);p.classList.toggle('back',back);
+  });
+}
+function setZone(i){
+  if(i===zi)return;zi=i;railItems.forEach((li,j)=>li.classList.toggle('on',j===i));
+  if(i>=0)tag.textContent='P&ID: '+ZONES[i].name;
+  showParts(i);
+}
+function stepLens(){
+  const k=reduce?1:.3;cur.x+=(tgt.x-cur.x)*k;cur.y+=(tgt.y-cur.y)*k;
+  lensImg.style.transform=`translate(${cur.x.toFixed(1)}px,${cur.y.toFixed(1)}px)`;
+  lensRaf=Math.abs(tgt.x-cur.x)+Math.abs(tgt.y-cur.y)>.4?requestAnimationFrame(stepLens):0;
+}
+function hideLens(){lensOn=false;lastPtr=null;anchorZ=-1;lens.classList.remove('on');tag.classList.remove('on');setZone(-1)}
+function zoneOf(px,py,a){
+  if(!a||a.h<EXIT-.02||a.h>ZONES[0].h[1]||Math.abs(a.d)>.62)return -1;   // the legs and the ground have no P&ID
+  let best=-1,near=-1e9;               // parts you point at come first; the nearest wins where they overlap
+  ZONES.forEach((z,i)=>{if(z.pick)for(const b of boxes(z))if(!hidden(z,b)&&b.near>near&&px>=b.l-6&&px<=b.r+6&&py>=b.t-6&&py<=b.b+6){near=b.near;best=i}});
+  if(best>=0)return best;
+  for(let i=0;i<ZONES.length;i++){const h=ZONES[i].h;if(h&&a.h>=h[0]&&a.h<=h[1])return i}
+  let f=FLOW[0];for(const i of FLOW)if(boxes(ZONES[i])[ZONES[i].tv].near>boxes(ZONES[f])[ZONES[f].tv].near)f=i;
+  return f;
+}
+function lensAt(clientX,clientY,force=-1){
+  const r=vp.getBoundingClientRect(),px=clientX-r.left,py=clientY-r.top,a=onAxis(px,py);
+  const i=force>=0?force:zoneOf(px,py,a);
+  if(i<0){hideLens();return}
+  lastPtr=[clientX,clientY];if(force<0)anchorZ=-1;
+  const z=ZONES[i],[x0,x1,y0,y1]=z.win,m=mag(),d=lens.offsetWidth,span=.8*d/m;
+  let u=0,v=.5;                        // where the pointer is in the zone: -1..1 across, 0..1 down
+  if(a&&z.h){u=Math.max(-1,Math.min(1,a.d/.3));v=clamp((z.h[1]-a.h)/(z.h[1]-z.h[0]))}
+  else if(a){
+    const ys=z.parts.flatMap(b=>[b[2],b[3]]),hi=Math.max(...ys),lo=Math.min(...ys);v=clamp((hi-a.h)/(hi-lo));
+    const bs=boxes(z).filter(b=>!hidden(z,b));
+    if(bs.length){const L=Math.min(...bs.map(b=>b.l)),R=Math.max(...bs.map(b=>b.r));u=Math.max(-1,Math.min(1,(px-(L+R)/2)/Math.max(20,(R-L)/2)))}
+  }
+  // a window wider or taller than the lens pans with the pointer; a smaller one stays centred
+  const qx=(x0+x1)/2+u*Math.max(0,x1-x0-span)/2,qy=(y0+y1)/2+(v-.5)*Math.max(0,y1-y0-span);
+  tgt.x=d/2-(qx-PX0)*m;tgt.y=d/2-(qy-PY0)*m;
+  // the lens sits beside the pointer, right if it fits, so the outlined hardware stays in view; a leader joins them
+  const gap=26,cx=v=>Math.max(d/2,Math.min(r.width-d/2,v)),cy=v=>Math.max(d/2,Math.min(r.height-d/2,v));
+  if(px+gap+d<=r.width-4){lp.x=px+gap+d/2;lp.y=cy(py)}           // right of the pointer
+  else if(px-gap-d>=4){lp.x=px-gap-d/2;lp.y=cy(py)}              // left
+  else if(py-gap-d>=4){lp.x=cx(px);lp.y=py-gap-d/2}               // narrow screens: above
+  else{lp.x=cx(px);lp.y=cy(py+gap+d/2)}                           // or below
+  lens.style.transform=`translate(${lp.x}px,${lp.y}px)`;
+  setZone(i);placeParts();placeLeader(px,py,d);
+  const th=tag.offsetHeight||28,fits=lp.y+d/2+th+12<r.height,below=py<lp.y-d/2?fits:py>lp.y+d/2?lp.y-d/2-th-14<0:fits;   // the caption goes on the side away from the pointer
+  const ty=below?lp.y+d/2+10:lp.y-d/2-10-th;
+  const tw=tag.offsetWidth||200,tx=Math.max(4,Math.min(r.width-tw-4,lp.x-tw/2));
+  tag.style.transform=`translate(${tx}px,${ty}px)`;
+  if(!lensOn){lensOn=true;cur.x=tgt.x;cur.y=tgt.y;lens.classList.add('on');tag.classList.add('on')}
+  if(!lensRaf)lensRaf=requestAnimationFrame(stepLens);
+}
+function zoneLens(i){                  // from the rail: open zone i on its hardware, and stay on it as the lander turns
+  const z=ZONES[i],r=vp.getBoundingClientRect();let X,Y;
+  if(z.pick){const bs=boxes(z);let b=bs[0];if(hidden(z,b))b=bs.reduce((p,q)=>q.near>p.near?q:p);X=(b.l+b.r)/2;Y=(b.t+b.b)/2}
+  else[X,Y]=toPx(...proj(0,z.a+liftM,0));
+  lensAt(r.left+X,r.top+Y,i);anchorZ=i;
+}
+const refreshLens=()=>{if(anchorZ>=0)zoneLens(anchorZ);else if(lastPtr)lensAt(...lastPtr)};
+
+// ---- drag to spin; on touch a short tap opens the lens ----
+let drag=null,vel=0,dir=1,live=false;   // vel: current turn rate (rad/s); dir: which way the idle spin goes
+vp.addEventListener('pointerdown',e=>{
+  if(e.button>0||e.target.closest('.rail'))return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),v:0,spin:false,touch:e.pointerType==='touch'};
+  vel=0;
+});
+vp.addEventListener('pointermove',e=>{
+  if(drag&&e.pointerId===drag.id&&live){
+    const dx=e.clientX-drag.x;
+    if(!drag.spin&&Math.abs(e.clientX-drag.x0)>4){drag.spin=true;vp.classList.add('drag');hideLens();try{vp.setPointerCapture(e.pointerId)}catch(_){}}
+    if(drag.spin){
+      const now=performance.now(),dt=Math.max(8,now-drag.t),da=dx*Math.PI*1.2/Math.max(420,W);
+      ang+=da;drag.v=.7*drag.v+.3*(da/dt*1000);drag.t=now;drag.x=e.clientX;kick();return;
+    }
+  }
+  if(e.pointerType==='touch'||drag?.spin)return;
+  const li=e.target.closest('.rail li');li?zoneLens(+li.dataset.i):lensAt(e.clientX,e.clientY);
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;vp.classList.remove('drag');
+  if(d.spin){vel=Math.max(-5,Math.min(5,d.v))*(performance.now()-d.t<90?1:0);if(Math.abs(d.v)>.05)dir=Math.sign(d.v);kick();return}
+  if(!d.touch||e.type!=='pointerup'||Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>10||e.target.closest('.rail'))return;
+  const r=vp.getBoundingClientRect();
+  if(lensOn&&Math.hypot(e.clientX-r.left-lp.x,e.clientY-r.top-lp.y)<lens.offsetWidth/2)hideLens();else lensAt(e.clientX,e.clientY);
+}
+vp.addEventListener('pointerup',endDrag);vp.addEventListener('pointercancel',endDrag);
+vp.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!drag)hideLens()});
+rail.addEventListener('click',e=>{const li=e.target.closest('li');if(li)zoneLens(+li.dataset.i)});
+rail.addEventListener('focusin',e=>{const li=e.target.closest('li');if(li)zoneLens(+li.dataset.i)});
+rail.addEventListener('focusout',e=>{if(!rail.contains(e.relatedTarget))hideLens()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lensOn)hideLens()});
+vp.addEventListener('keydown',e=>{if(live&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){dir=e.key==='ArrowLeft'?-1:1;vel+=1.2*dir;kick()}});
+
+// ---- scroll-driven hot-fire: T-5 s at the top of the runway, T+10 s at the bottom ----
+const plume=$('#plume'),knots=$('#knots'),core=$('#core'),haze=$('#haze'),torch=$('#torch'),glow=$('#glow'),under=$('#under'),spot=$('#spot'),fog=$('#fog');
+const clouds=$('#clouds'),splash=$('#splash'),hud=$('#hud'),shadow=$('#shadow'),hH=$('#h-h');
+const hT=$('#h-t'),hPh=$('#h-ph'),hThr=$('#h-thr'),hF=$('#h-f'),hPc=$('#h-pc');
+const fmt=new Intl.NumberFormat('en-US');
+let p=0,raf=0,onScreen=true,lastTxt='',lift=0,lastT=0,frostK=-1;
+function progress(){
+  if(pinned.matches){const r=hero.getBoundingClientRect(),span=r.height-innerHeight;return span>0?clamp(-r.top/span):0}
+  const r=run.getBoundingClientRect(),h=vp.offsetHeight,top=parseFloat(getComputedStyle(vp).top)||0,span=r.height-h;
+  return span>0?clamp((top-r.top)/span):0;
+}
+function render(){
+  const tm=-5+15*p;
+  let thr=0,ign=0,tA=0,flash=0,len=0,phase;
+  if(tm<-1)phase='Pressurizing';
+  else if(tm<0){phase='Igniter on';tA=clamp(tm+1)}
+  else{ign=1;len=clamp(tm/.3);flash=clamp(1-tm/.6);thr=tm<.5?.25:.25+.75*ease(clamp((tm-.5)/5.5));phase=tm<.5?'Ignition':thr<.995?'Throttling up':tm<6.3?'Full thrust':tm<8.5?'Liftoff':'Hovering'}
+  // liftoff at full thrust, then a low hover
+  const lt=ease(clamp((tm-6.3)/2.2)),bob=reduce?0:Math.sin(performance.now()/650)*1.3*clamp((tm-8.5)/.6);
+  lift=lt*(HOVER+bob);
+  const f=reduce?0:Math.random()-.5,j=reduce?0:ign*thr*.9;
+  const dx=(Math.random()-.5)*j,dy=(Math.random()-.5)*j;
+  liftM=lift/U;jx=dx/U;jy=-dy/U;
+  const reach=Math.min(1,len*(.35+.65*thr)), plumeEnd=735-lift+reach*196, ground=ign*clamp((plumeEnd-G-11)/15);
+  const sx=(.9+.1*thr)*(1+f*.03),sy=Math.max(.001,reach*(1+(reach<1?f*.03:0)));
+  plume.setAttribute('transform',`translate(${(98+dx).toFixed(2)} ${(735-lift).toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-98 -735)`);
+  plume.setAttribute('opacity',(ign*(.5+.5*thr)).toFixed(2));
+  knots.setAttribute('opacity',Math.min(1,(.45+.55*thr)*(1+f*.25)).toFixed(2));
+  core.setAttribute('opacity',(.85+f*.15).toFixed(2));
+  haze.setAttribute('opacity',(.7+.3*thr).toFixed(2));
+  torch.setAttribute('opacity',(tA*(reduce?.9:.75+Math.random()*.25)).toFixed(2));
+  torch.setAttribute('transform',`translate(98 ${(735-lift).toFixed(1)}) scale(${(.6+.4*tA).toFixed(2)}) translate(-98 -735)`);
+  glow.setAttribute('opacity',Math.min(1,ign*(.3+.6*thr)+flash*.5+tA*.15).toFixed(2));
+  under.setAttribute('opacity',Math.min(1,ign*(.3+.6*thr)+tA*.25).toFixed(2));
+  spot.setAttribute('opacity',(ign*(.65+.35*thr)).toFixed(2));
+  fog.setAttribute('opacity',(1-clamp(tm/1.5)).toFixed(2));
+  clouds.setAttribute('opacity',(ground*(.35+.65*thr)).toFixed(2));
+  clouds.setAttribute('transform',`translate(98 849) scale(${(.55+.75*thr).toFixed(2)} ${(.8+.35*thr).toFixed(2)}) translate(-98 -849)`);
+  splash.setAttribute('opacity',(ground*(.4+.6*thr)*(1+f*.1)).toFixed(2));
+  splash.setAttribute('transform',`translate(98 847) scale(${(.6+1.2*thr).toFixed(2)} ${(.8+.4*thr).toFixed(2)}) translate(-98 -847)`);
+  hintG.setAttribute('opacity',(1-clamp(p/.05)).toFixed(2));
+  vapor.setAttribute('opacity',(1-clamp((tm+1.5)/1.5)).toFixed(2));
+  const up=`translate(0 ${(-lift).toFixed(1)})`;spot.setAttribute('transform',up);under.setAttribute('transform',up);
+  shadow.setAttribute('opacity',(1-.55*lt).toFixed(2));
+  shadow.setAttribute('transform',`translate(96 849) scale(${(1+.25*lt).toFixed(3)}) translate(-96 -849)`);
+  frost(.8+.2*clamp((tm+5)/4));
+  hud.classList.toggle('live',tm>=-1);
+  const v=Math.round(thr*100);
+  const txt=[(tm<0?'T−':'T+')+Math.abs(tm).toFixed(1)+' s',phase,ign?v+'%':'—',ign?fmt.format(v*20):'—',ign?String(v*5):'—',ign?(lift/4.3/12).toFixed(1):'—'];
+  const key=txt.join('|');
+  if(key!==lastTxt){lastTxt=key;hT.textContent=txt[0];hPh.textContent=txt[1];hThr.textContent=txt[2];hF.textContent=txt[3];hPc.textContent=txt[4];hH.textContent=txt[5]}
+}
+function frost(k){                     // frost on the cold lines thickens as the tanks chill
+  if(!three||Math.abs(k-frostK)<.01)return;frostK=k;
+  for(const m of three.cold)m.color.copy(three.steel).lerp(three.ice,k),m.roughness=.35+.6*k,m.metalness=.85*(1-k);
+}
+function anchors(){                    // vent and fog sit on the vehicle, so they turn with it
+  const [vx,vy]=proj(...spun(...VENT));vapor.setAttribute('transform',`translate(${vx.toFixed(1)} ${vy.toFixed(1)}) scale(${K.toFixed(3)}) translate(-150 -94)`);
+  fogG.forEach((g,i)=>{const q=spun(...FOG[i]),[x,y]=proj(...q);g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${K.toFixed(3)})`);g.style.opacity=q[2]<-.05?.35:1});
+}
+let lastP=-1,lastLift=-1,lastDraw=0;
+function frame(t){
+  raf=0;
+  const dt=Math.min(.1,lastT?(t-lastT)/1000:0);lastT=t;
+  if(live&&!drag?.spin){const goal=IDLE*dir;vel=goal+(vel-goal)*Math.exp(-dt*1.6);ang+=vel*dt}   // a flick coasts down into the slow turn
+  const tm=-5+15*p,firing=tm>=-1&&!reduce;
+  if(firing||p!==lastP){render();lastP=p}
+  if(lift!==lastLift){placeRail();lastLift=lift}
+  anchors();
+  if(lensOn&&!drag)refreshLens();
+  if(three&&(firing||drag?.spin||t-lastDraw>30||!IDLE)){const {spinG,liftG,r,scn,cam}=three;spinG.rotation.y=ang;liftG.position.set(jx,liftM+jy,0);r.render(scn,cam);lastDraw=t}
+  if(onScreen&&!document.hidden&&((live&&IDLE)||Math.abs(vel)>.002||drag?.spin||firing))raf=requestAnimationFrame(frame);else lastT=0;
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('scroll',()=>{p=progress();kick()},{passive:true});
+addEventListener('resize',()=>{p=progress();sizeImg();kick()});
+new ResizeObserver(()=>{layout();kick()}).observe(vp);
+new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen)kick()}).observe(vp);
+document.addEventListener('visibilitychange',kick);
+sizeImg();layout();p=progress();render();kick();
+vp.lander={state:()=>({NX,NY,K,G,ang,liftM,three:!!three,zone:zi>=0?ZONES[zi].k:null}),   // read-only, for testing
+  parts:()=>ZONES.map(z=>({k:z.k,at:boxes(z).map(b=>[Math.round((b.l+b.r)/2),Math.round((b.t+b.b)/2),+b.near.toFixed(2),hidden(z,b)]),rail:z.a}))};
+
+// ---- 3D: load three.js and the assembly; until then the poster stands in ----
+const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+async function modelBytes(){
+  if(window.LANDER_GLB)return fromB64(window.LANDER_GLB);               // a copy inlined in the page
+  if(location.protocol!=='file:'){try{const r=await fetch('assets/lander.glb');if(r.ok)return await r.arrayBuffer()}catch(_){}}
+  // opened straight from the folder: browsers won't fetch local files, but they will run a local script
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/lander-glb.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  return fromB64(window.LANDER_GLB);
+}
+async function meshopt(){                 // WebAssembly decoder, or the slower plain-JS one where WebAssembly is blocked
+  try{const {MeshoptDecoder:d}=await import('three/addons/libs/meshopt_decoder.module.js');await d.ready;return d}
+  catch(_){const {MeshoptDecoder:d}=await import('https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder_reference.js');return d}
+}
+const modelP=modelBytes();               // start on the model right away, alongside three.js
+(async()=>{
+  try{
+    const T=await import('three');
+    const [{GLTFLoader},{RoomEnvironment},buf]=await Promise.all([
+      import('three/addons/loaders/GLTFLoader.js'),import('three/addons/environments/RoomEnvironment.js'),modelP]);
+    const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+    r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:1.75));
+    r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.05;
+    const scn=new T.Scene(),cam=new T.PerspectiveCamera(15,1,.5,120);
+    const pm=new T.PMREMGenerator(r);scn.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+    scn.add(new T.HemisphereLight(0xffffff,0x9aa6b8,.55));
+    const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(-4,7,6);scn.add(key);
+    const rim=new T.DirectionalLight(0xdfe8ff,matchMedia('(prefers-color-scheme: dark)').matches?1.1:.45);rim.position.set(5,3,-7);scn.add(rim);
+    const liftG=new T.Group(),spinG=new T.Group();liftG.add(spinG);scn.add(liftG);
+    // materials by part family; the GLB names its materials after them
+    const M=(c,m,ro,o={})=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro,...o});
+    const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    const mats={
+      frame:M('#c3c9d0',.6,.36),thrust:M('#b9c0c8',.6,.38),tank:M('#e4e8ec',.7,.28),copv:M('#2a2e34',.25,.5),
+      valve:M('#2a2d31',.45,.45),misc:M('#3a3e44',.35,.5),avionics:M('#30343a',.25,.55),hose:M('#3a3e45',.1,.7),
+      fitting:M('#b4b9bf',.85,.3),line:M('#cdd2d7',.85,.28),gimbal:M('#8d939a',.8,.34),
+      leg:M('#b8bec5',.65,.34),leg_tube:M('#4a5058',.55,.38),leg_dark:M('#3f444b',.5,.42),
+      line_cold:M('#cdd2d7',.85,.3),fitting_cold:M('#b4b9bf',.85,.3),valve_cold:M('#cfd6de',.6,.4),
+    };
+    const cold=[mats.line_cold,mats.fitting_cold,mats.valve_cold];
+    const loader=new GLTFLoader(),json=new TextDecoder().decode(new Uint8Array(buf,20,new DataView(buf).getUint32(12,true)));
+    if(json.includes('EXT_meshopt_compression'))loader.setMeshoptDecoder(await meshopt());
+    const gltf=await loader.parseAsync(buf,'');
+    gltf.scene.traverse(o=>{
+      if(!o.isMesh)return;
+      const n=(o.material&&o.material.name)||'misc';
+      if(n==='tank_in'){o.visible=false;return}
+      o.material=mats[n]||mats.misc;o.frustumCulled=false;
+    });
+    spinG.add(gltf.scene);
+    // Nephas, turned from the outline of its render; the inside of the bell is darker
+    const out=NEPHAS.map(([x,y])=>new T.Vector2(x,y)).reverse();out.push(new T.Vector2(0,NEPHAS[0][1]));
+    const bell=NEPHAS.slice(THROAT).reverse().map(([x,y])=>new T.Vector2(Math.max(.006,x-.0045),y));bell.push(new T.Vector2(.004,NEPHAS[THROAT][1]+.012));
+    const eng=new T.Group();eng.position.y=FLANGE;
+    eng.add(new T.Mesh(new T.LatheGeometry(out,72),M('#2d2622',.5,.48,{side:T.DoubleSide})));
+    eng.add(new T.Mesh(new T.LatheGeometry(bell,72),M('#141110',.3,.7,{side:T.DoubleSide})));
+    spinG.add(eng);
+    three={r,scn,cam,spinG,liftG,cold,v:new T.Vector3(),ray:new T.Raycaster(),plane:new T.Plane(new T.Vector3(0,0,1),0),hit:new T.Vector3(),
+           steel:new T.Color('#cdd2d7'),ice:new T.Color(dark?'#e8f0f8':'#eef4fa')};
+    frostK=-1;layout();render();lastP=-1;
+    r.compile(scn,cam);
+    requestAnimationFrame(()=>{live=true;vel=IDLE;frame(performance.now());vp.classList.add('live')});
+  }catch(err){console.warn('3D lander unavailable; showing the poster',err)}
+})();
+}
+</script>
+</body>
+</html>
