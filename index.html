@@ -1098,8 +1098,9 @@ const modelP=modelBytes();               // start on the model right away, along
     const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(-4,7,6);scn.add(key);
     const rim=new T.DirectionalLight(0xdfe8ff,matchMedia('(prefers-color-scheme: dark)').matches?1.1:.45);rim.position.set(5,3,-7);scn.add(rim);
     const liftG=new T.Group(),spinG=new T.Group();liftG.add(spinG);scn.add(liftG);
-    // materials by part family; the GLB names its materials after them
-    const M=(c,m,ro,o={})=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro,...o});
+    // materials by part family; the GLB names its materials after them. Both sides are drawn: many sheet-metal parts
+    // are saved in the assembly as a single surface, which would vanish when seen from behind
+    const M=(c,m,ro,o={})=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro,side:T.DoubleSide,...o});
     const dark=matchMedia('(prefers-color-scheme: dark)').matches;
     const mats={
       frame:M('#c3c9d0',.6,.36),thrust:M('#b9c0c8',.6,.38),tank:M('#e4e8ec',.7,.28),copv:M('#2a2e34',.25,.5),
