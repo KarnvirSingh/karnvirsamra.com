@@ -14,7 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#212830" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a5fd6'/%3E%3Cpath d='M7 9v14l9-7zM25 9v14l-9-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/saira@5.3.1/wdth.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/b612@5.3.1/latin-400.css">
@@ -55,6 +57,13 @@ h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;l
 .skip{position:absolute;left:-999px;top:8px;z-index:50;padding:12px 16px;background:var(--ink);color:var(--paper)}
 .skip:focus{left:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* smooth scrolling (Lenis) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
@@ -74,7 +83,7 @@ h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;l
 .top:not(.solid){height:90px;padding-top:18px}   /* at the very top the row sits inside the sheet, below its border and the 1 to 6 ruler */
 .top.solid{background:var(--paper);box-shadow:0 1px 0 var(--rule)}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 18px/1 var(--display);font-stretch:125%;text-decoration:none}
-.logo svg{width:24px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.logo svg{width:51px;height:32px;color:var(--ink)}
 .top nav{display:flex;align-items:center;gap:2px;margin-left:auto}
 .top nav a:not(.btn){padding:12px;font-size:15px;text-decoration:none}
 .top nav a:not(.btn):hover{color:var(--lox)}
@@ -88,7 +97,7 @@ h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;l
 @media (max-width:760px){.top{padding-inline:24px}.top nav{display:none}.menu-btn{display:inline-flex!important}}
 </style>
 <header class="top" id="hdr">
-  <a class="logo" href="#top" aria-label="Karnvir Samra, back to top"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2v16l10-8zM22 2v16l-10-8z"/></svg>K.SAMRA</a>
+  <a class="logo" href="#top" aria-label="Karnvir Samra, back to top"><svg viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="kfl1" x1="23.9" x2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ee5420"/><stop offset=".5" stop-color="#ee5420" stop-opacity=".8"/><stop offset="1" stop-color="#ee5420" stop-opacity="0"/></linearGradient></defs><path d="M23.9 20L25.97 17.6L62 19.78V20.22L25.97 22.4z" fill="url(#kfl1)" stroke="none"/><path d="M5 4h7v32H5zM14.2 20L28 4h8.6L22.8 20 36.6 36H28z" fill="currentColor" stroke="none"/></svg>K.SAMRA</a>
   <nav aria-label="Main">
     <a href="#projects">projects</a>
     <a href="#about">about</a>
@@ -100,7 +109,7 @@ h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;l
 </header>
 <div class="menu" id="menu" hidden>
   <div class="menu-top">
-    <a class="logo" href="#top"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2v16l10-8zM22 2v16l-10-8z"/></svg>K.SAMRA</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="kfl2" x1="23.9" x2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ee5420"/><stop offset=".5" stop-color="#ee5420" stop-opacity=".8"/><stop offset="1" stop-color="#ee5420" stop-opacity="0"/></linearGradient></defs><path d="M23.9 20L25.97 17.6L62 19.78V20.22L25.97 22.4z" fill="url(#kfl2)" stroke="none"/><path d="M5 4h7v32H5zM14.2 20L28 4h8.6L22.8 20 36.6 36H28z" fill="currentColor" stroke="none"/></svg>K.SAMRA</a>
     <button class="btn ghost sm" type="button" data-close>Close</button>
   </div>
   <nav aria-label="Menu">
@@ -260,8 +269,8 @@ h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;l
       <figure class="rig">
         <div class="run">
           <div class="vp" id="vp" tabindex="0" aria-label="Riptide lander, 3D. Left and right arrow keys spin it.">
-            <!-- EDIT: the lander is assets/lander.glb, built from the SolidWorks assembly by _source/cad/make.sh, and drawn in the canvas.
-                 Nephas is a lathe of its outline (_source/cad/nephas_profile.py). The svgs above and below the canvas hold the plume and effects;
+            <!-- EDIT: the lander is assets/lander.glb, built from the SolidWorks assembly by lander-model-tools/make.sh, and drawn in the canvas.
+                 Nephas is a lathe of its outline (lander-model-tools/nephas_profile.py). The svgs above and below the canvas hold the plume and effects;
                  assets/lander-poster.webp shows until the model has loaded, and stays if WebGL is off. -->
             <svg class="scene" id="ground" viewBox="-1902 -90 4000 1010" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs><radialGradient id="pShadow"><stop offset="0" style="stop-color:var(--shade)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--shade)" stop-opacity="0"/></radialGradient></defs>
@@ -722,7 +731,7 @@ addEventListener('scroll',solid,{passive:true});solid();
 
 // phone menu
 const menu=$('#menu'),mb=$('#menu-btn');
-const setMenu=open=>{menu.hidden=!open;mb.setAttribute('aria-expanded',String(open));document.documentElement.style.overflow=open?'hidden':'';if(open)$('[data-close]',menu).focus()};
+const setMenu=open=>{menu.hidden=!open;mb.setAttribute('aria-expanded',String(open));document.documentElement.style.overflow=open?'hidden':'';window.lenis&&(open?lenis.stop():lenis.start());if(open)$('[data-close]',menu).focus()};
 mb.addEventListener('click',()=>setMenu(true));
 menu.addEventListener('click',e=>{if(e.target.closest('[data-close]')){setMenu(false);mb.focus()}else if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
@@ -755,7 +764,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vp=$('#vp');
 if(vp){
 const GROUND=-0.887, TOP=3.685, FLANGE=-0.0667;             // foot pads, top of the GN2 bottles, Nephas mounting face (m)
-const NEPHAS=[[0.0576,0.0458],[0.0576,0.0422],[0.0583,0.0386],[0.0576,0.0351],[0.0576,0.0315],[0.054,0.0279],[0.0533,0.0243],[0.0547,0.0207],[0.0583,0.0172],[0.0619,0.0136],[0.0655,0.01],[0.069,0.0064],[0.0733,0.0029],[0.0741,-0.0007],[0.0762,-0.0043],[0.0762,-0.0079],[0.0762,-0.0114],[0.0755,-0.015],[0.0748,-0.0186],[0.0719,-0.0222],[0.069,-0.0258],[0.0669,-0.0293],[0.0655,-0.0329],[0.064,-0.0365],[0.0626,-0.0401],[0.0612,-0.0436],[0.0597,-0.0472],[0.0583,-0.0508],[0.0576,-0.0544],[0.0569,-0.058],[0.0569,-0.0615],[0.0562,-0.0651],[0.0562,-0.0687],[0.0562,-0.0723],[0.0562,-0.0758],[0.0562,-0.0794],[0.0562,-0.083],[0.0562,-0.0866],[0.0562,-0.0902],[0.0562,-0.0937],[0.0562,-0.0973],[0.0569,-0.1009],[0.0569,-0.1045],[0.0562,-0.108],[0.0562,-0.1116],[0.0562,-0.1152],[0.0569,-0.1188],[0.0569,-0.1223],[0.0569,-0.1259],[0.0569,-0.1295],[0.0569,-0.1331],[0.0569,-0.1367],[0.0569,-0.1402],[0.0569,-0.1438],[0.0569,-0.1474],[0.0569,-0.151],[0.0569,-0.1545],[0.0569,-0.1581],[0.0569,-0.1617],[0.0562,-0.1653],[0.0547,-0.1689],[0.0526,-0.1724],[0.0504,-0.176],[0.0476,-0.1796],[0.0447,-0.1832],[0.0419,-0.1867],[0.039,-0.1903],[0.0361,-0.1939],[0.034,-0.1975],[0.0318,-0.2011],[0.0304,-0.2046],[0.029,-0.2082],[0.029,-0.2118],[0.0304,-0.2154],[0.0333,-0.2189],[0.0361,-0.2225],[0.0383,-0.2261],[0.0404,-0.2297],[0.0426,-0.2333],[0.0447,-0.2368],[0.0461,-0.2404],[0.0483,-0.244],[0.0497,-0.2476],[0.0512,-0.2511],[0.0533,-0.2547],[0.0547,-0.2583],[0.0562,-0.2619],[0.0576,-0.2654],[0.059,-0.269],[0.0612,-0.2726],[0.0648,-0.2762],[0.0683,-0.2798],[0.0712,-0.2833],[0.0733,-0.2869],[0.0741,-0.2876]];                                    // [radius, height above the flange] from _source/cad/nephas_profile.py
+const NEPHAS=[[0.0576,0.0458],[0.0576,0.0422],[0.0583,0.0386],[0.0576,0.0351],[0.0576,0.0315],[0.054,0.0279],[0.0533,0.0243],[0.0547,0.0207],[0.0583,0.0172],[0.0619,0.0136],[0.0655,0.01],[0.069,0.0064],[0.0733,0.0029],[0.0741,-0.0007],[0.0762,-0.0043],[0.0762,-0.0079],[0.0762,-0.0114],[0.0755,-0.015],[0.0748,-0.0186],[0.0719,-0.0222],[0.069,-0.0258],[0.0669,-0.0293],[0.0655,-0.0329],[0.064,-0.0365],[0.0626,-0.0401],[0.0612,-0.0436],[0.0597,-0.0472],[0.0583,-0.0508],[0.0576,-0.0544],[0.0569,-0.058],[0.0569,-0.0615],[0.0562,-0.0651],[0.0562,-0.0687],[0.0562,-0.0723],[0.0562,-0.0758],[0.0562,-0.0794],[0.0562,-0.083],[0.0562,-0.0866],[0.0562,-0.0902],[0.0562,-0.0937],[0.0562,-0.0973],[0.0569,-0.1009],[0.0569,-0.1045],[0.0562,-0.108],[0.0562,-0.1116],[0.0562,-0.1152],[0.0569,-0.1188],[0.0569,-0.1223],[0.0569,-0.1259],[0.0569,-0.1295],[0.0569,-0.1331],[0.0569,-0.1367],[0.0569,-0.1402],[0.0569,-0.1438],[0.0569,-0.1474],[0.0569,-0.151],[0.0569,-0.1545],[0.0569,-0.1581],[0.0569,-0.1617],[0.0562,-0.1653],[0.0547,-0.1689],[0.0526,-0.1724],[0.0504,-0.176],[0.0476,-0.1796],[0.0447,-0.1832],[0.0419,-0.1867],[0.039,-0.1903],[0.0361,-0.1939],[0.034,-0.1975],[0.0318,-0.2011],[0.0304,-0.2046],[0.029,-0.2082],[0.029,-0.2118],[0.0304,-0.2154],[0.0333,-0.2189],[0.0361,-0.2225],[0.0383,-0.2261],[0.0404,-0.2297],[0.0426,-0.2333],[0.0447,-0.2368],[0.0461,-0.2404],[0.0483,-0.244],[0.0497,-0.2476],[0.0512,-0.2511],[0.0533,-0.2547],[0.0547,-0.2583],[0.0562,-0.2619],[0.0576,-0.2654],[0.059,-0.269],[0.0612,-0.2726],[0.0648,-0.2762],[0.0683,-0.2798],[0.0712,-0.2833],[0.0733,-0.2869],[0.0741,-0.2876]];                                    // [radius, height above the flange] from lander-model-tools/nephas_profile.py
 const THROAT=71, EXIT=FLANGE+NEPHAS[NEPHAS.length-1][1];
 const U=169;                                                 // drawing units per metre
 const HOVER=70;                                              // hover height in drawing units (about 1.4 ft)
@@ -1124,6 +1133,15 @@ const modelP=modelBytes();               // start on the model right away, along
   }catch(err){console.warn('3D lander unavailable; showing the poster',err)}
 })();
 }
+</script>
+<!-- EDIT: smooth, eased scrolling for mouse wheels and trackpads (Lenis, from jsDelivr). Phones keep their own scrolling.
+     lerp sets the glide: lower is smoother and floatier, higher is snappier. Delete these two scripts to go back to normal scrolling. -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  window.lenis=new Lenis({autoRaf:true,lerp:.085,wheelMultiplier:1,anchors:true});
+});
 </script>
 </body>
 </html>
